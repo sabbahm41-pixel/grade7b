@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Pearls of Kuwait — Grade 7B (Term 2) Smartboard Pro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['Inter', 'Cairo', 'system-ui', 'sans-serif'] } } }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --fscale: 1; }
+    html { font-size: calc(16px * var(--fscale)); }
+    body { font-family: 'Inter', 'Cairo', sans-serif; overflow-x: hidden; }
+    .ar { font-family: 'Cairo', sans-serif; direction: rtl; text-align: right; }
+    .persp { perspective: 1000px; }
+    .card3d { transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); }
+    .back-hide { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rot-y { transform: rotateY(180deg); }
+    .no-sb::-webkit-scrollbar { height: 6px; width: 6px; }
+    .no-sb::-webkit-scrollbar-thumb { background: rgba(13,148,136,0.4); border-radius: 99px; }
+    body.smartboard { --fscale: 1.2; }
+    body.smartboard main { max-width: 96vw !important; }
+    body.smartboard button { min-height: 44px; }
+    .sent-active { background: rgba(20, 184, 166, 0.22); border-radius: 6px; padding: 2px 4px; }
+
+    @media print {
+      header, nav, footer, aside, #toasts, .no-print, button { display: none !important; }
+      body { background: #fff !important; color: #000 !important; font-size: 12pt !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      section { border: none !important; box-shadow: none !important; padding: 0 !important; }
+      .print-block { break-inside: avoid; page-break-inside: avoid; }
+      input, textarea, select { border: 1px solid #999 !important; background: #fff !important; color: #000 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <div id="toasts" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+  <input type="file" id="importFile" accept=".json" class="hidden" onchange="importProgress(event)" />
+  <input type="file" id="audioUpload" accept="audio/*" class="hidden" onchange="loadTeacherAudio(event)" />
+
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-40 bg-gradient-to-r from-slate-900 via-teal-900 to-indigo-950 text-white shadow-lg no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="setTab('units')">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-teal-400 to-amber-400 text-slate-950 font-extrabold flex items-center justify-center text-base shadow">7B</div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-sm sm:text-base font-extrabold">English Pearls of Kuwait — Grade 7B</h1>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 font-bold">نسخة السبورة الذكية</span>
+          </div>
+          <p class="text-[11px] text-teal-200/90 ar">الوحدات (5–8) • القواعد التفصيلية • 6 اختبارات (60 درجة) • لوحة التقدم</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <span id="xpPill" class="px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-200 text-xs font-extrabold">⭐ 0 XP</span>
+        <button id="sbBtn" onclick="toggleSmartboard()" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">🖥️ وضع السبورة</button>
+        <button onclick="window.print()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold transition">🖨️ طباعة</button>
+        <button id="arBtn" onclick="toggleAr()" class="px-2.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition">عربي: مفعّل</button>
+        <div class="flex items-center bg-white/10 rounded-xl border border-white/15 overflow-hidden">
+          <button onclick="chgFont(0.08)" class="px-2 py-1 hover:bg-white/20 text-xs font-bold">A+</button>
+          <span class="w-px h-4 bg-white/20"></span>
+          <button onclick="chgFont(-0.08)" class="px-2 py-1 hover:bg-white/20 text-xs font-bold">A-</button>
+        </div>
+        <button id="themeBtn" onclick="toggleTheme()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold transition">🌙</button>
+      </div>
+    </div>
+
+    <nav class="bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800">
+      <div id="navBar" class="max-w-7xl mx-auto px-3 sm:px-5 py-2 flex items-center gap-2 overflow-x-auto no-sb"></div>
+    </nav>
+  </header>
+
+  <main id="mainApp" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-5"></main>
+
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-3.5 px-4 mt-8 text-center text-xs text-slate-500 dark:text-slate-400 no-print">
+    English Pearls of Kuwait — Grade 7B (Units 5, 6, 7, 8) • نسخة المعلم للسبورة الذكية والطباعة النظيفة
+  </footer>
+
+<script>
+/* ============================================================================
+   1. DETAILED GRAMMAR MASTERCLASSES (8 RULES + EXPLANATIONS + TRAPS)
+   ============================================================================ */
+const GRAMMAR = [
+  {
+    id: "g1", u: 5, ref: "Unit 5 • Lesson 2 (p. 21)",
+    title: "Be + used to + verb-ing",
+    arTitle: "الاعتياد على العادات المألوفة في الحاضر (am / is / are + used to + فعل-ing)",
+    conceptAr: "نستخدم تركيب (am / is / are + used to + الفعل مضافاً له ing) للتعبير عن عادات يومية أو روتين أصبح مألوفاً وطبيعياً في الوقت الحاضر. انتبه: كلمة (to) هنا حرف جر وليست مصدرية، لذلك يجب أن يتبعها فعل ينتهي بـ (-ing) أو اسم!",
+    formulas: [
+      ["1. الإثبات (Affirmative)", "Subject + am / is / are + used to + Verb-ing", "I ➔ am | He/She/It ➔ is | You/We/They ➔ are"],
+      ["2. النفي (Negative)", "Subject + am not / isn't / aren't + used to + Verb-ing", "نضع not بعد am/is/are مباشرة ولا نستخدم don't/doesn't"],
+      ["3. سؤال هل (Yes/No)", "Am / Is / Are + Subject + used to + Verb-ing?", "Yes, I am. / No, he isn't."],
+      ["4. سؤال (Wh- Question)", "Wh-word + am / is / are + Subject + used to + Verb-ing?", "What are you used to doing after school?"]
+    ],
+    tblH: ["التركيب / القاعدة", "الزمن والمعنى", "ما يأتي بعد to", "مثال توضيحي"],
+    tblR: [
+      ["am / is / are + used to + V-ing", "معتاد على الشيء الآن في الحاضر", "Verb-ing أو اسم", "Salma is used to waking up early."],
+      ["used to + Base Verb (بدون be)", "اعتاد في الماضي وتوقف الآن", "فعل مجرد (المصدر)", "He used to drink fizzy drinks, but now he drinks water."],
+      ["إملاء (-ing)", "حذف e (wake➔waking) | مضاعفة الساكن (run➔running)", "عند إضافة ing", "They are used to swimming every morning."]
+    ],
+    exs: [
+      ["I am used to drinking eight glasses of water every day.", "أنا معتاد على شرب ثمانية أكواب من الماء كل يوم."],
+      ["Salma is used to waking up early at 6:30 a.m.", "سلمى معتادة على الاستيقاظ مبكراً الساعة 6:30 صباحاً."],
+      ["Huda is used to reading a quiet book before sleeping.", "هدى معتادة على قراءة كتاب هادئ قبل النوم."],
+      ["Kuwaiti athletes are used to training hard for marathons.", "الرياضيون الكويتيون معتادون على التدرب بجد للماراثون."],
+      ["Hamad is not used to drinking fizzy drinks with lunch.", "حمد غير معتاد على شرب المشروبات الغازية مع الغداء."],
+      ["The twins aren't used to staying up late on phones.", "التوأمان ليسا معتادين على السهر على الهواتف."],
+      ["Are you used to doing short stretches at home?", "هل أنت معتاد على أداء تمارين إطالة في المنزل؟"],
+      ["What are you used to eating for a healthy breakfast?", "ماذا اعتدت أن تأكل في وجبة الفطور الصحية؟"]
+    ],
+    traps: [
+      "❌ خطأ شائع: Huda is used to read before bed. ➔ ✅ الصواب: Huda is used to reading before bed.",
+      "❌ خطأ شائع: The twins don't used to taking the bus. ➔ ✅ الصواب: The twins are not (aren't) used to taking the bus.",
+      "❌ خطأ شائع: Does Hamad used to drinking water? ➔ ✅ الصواب: Is Hamad used to drinking water?"
+    ],
+    mcqs: [
+      { q: "1. My sister is used to __________ healthy salads for dinner.", opts: ["a. prepare", "b. prepares", "c. preparing", "d. prepared"], a: 2, why: "بعد (is used to) نستخدم الفعل مضافاً له (ing) وليس المصدر؛ لأن to هنا حرف جر." },
+      { q: "2. __________ your classmates used to working together?", opts: ["a. Do", "b. Are", "c. Is", "d. Have"], a: 1, why: "الفاعل جمع (your classmates) والقاعدة تتطلب (be + used to + V-ing)، لذا نستخدم Are وليس Do." },
+      { q: "3. Hamad __________ used to drinking coffee at night.", opts: ["a. isn't", "b. doesn't", "c. don't", "d. hasn't"], a: 0, why: "ننفي تركيب (be + used to) باستخدام (isn't / aren't / am not) ولا نستخدم doesn't." }
+    ],
+    dos: [
+      { q: "1. Huda is used to (read) before sleeping. (Correct the verb)", ans: "Huda is used to reading before sleeping.", kw: [["reading"]] },
+      { q: "2. The twins are used to taking the bus to school. (Make negative)", ans: "The twins are not (aren't) used to taking the bus to school.", kw: [["are not", "used to"], ["aren't", "used to"]] }
+    ]
+  },
+  {
+    id: "g2", u: 5, ref: "Unit 5 • Lesson 6 (p. 26)",
+    title: "Prepositions of Movement",
+    arTitle: "حروف الجر الدالة على الحركة والاتجاه (across, towards, through, into, over, around)",
+    conceptAr: "تأتي حروف جر الحركة بعد أفعال الحركة (walk, run, jump, kick, fly, swim, dive) لتوضح المسار الدقيق بحسب شكل المكان (سطح مفتوح، مكان محاط كالنفق، دخول، قفز للأعلى، أو دوران).",
+    formulas: [
+      ["across vs through", "across = عَبْر سطح مكشوف (bridge/field) | through = خِلال حيّز محاط (tunnel/trees)", "انتبه لشكل المكان!"],
+      ["towards vs into", "towards = باتجاه الهدف (goal/park) | into = الدخول فعلياً للداخل (pool/room)", "الاقتراب مقابل الدخول"],
+      ["over (من فوق)", "fly / jump + over + the net / wall / bench", "تجاوز العائق من الأعلى"],
+      ["around (حول دائرياً)", "run / jog + around + the cones / track", "حركة دائرية حول الشيء"]
+    ],
+    tblH: ["حرف الجر", "المعنى الدقيق", "الكلمات المفتاحية في الامتحان"],
+    tblR: [
+      ["across", "من جانب إلى الآخر فوق سطح مستوٍ مفتوح", "bridge (جسر), field (ملعب), street / road (شارع)"],
+      ["through", "خلال مساحة داخلية محاطة من الجوانب", "tunnel (نفق), trees / forest (أشجار/غابة), gate"],
+      ["towards", "باتجاه شخص أو هدف لتقليل المسافة نحوه", "the goal (المرمى), the finish line, the park"],
+      ["into", "من الخارج إلى الداخل", "the pool / water (المسبح), the classroom"],
+      ["over", "أعلى من حاجز إلى الجهة الأخرى", "the net (الشبكة), a bench, a fence"],
+      ["around", "في مسار دائري حول شيء", "the cones (الأقماع), the track"]
+    ],
+    exs: [
+      ["Layla is walking safely across the wooden bridge.", "تمشي ليلى بأمان عبر الجسر الخشبي."],
+      ["She is walking carefully through the long tunnel.", "تمشي بحذر خلال النفق الطويل."],
+      ["Saleh kicked the ball strongly towards the goal.", "ركل صالح الكرة بقوة باتجاه المرمى."],
+      ["The brave swimmer jumped smoothly into the pool.", "قفز السباح بمهارة إلى داخل المسبح."],
+      ["In volleyball, the ball flew high over the net.", "في الكرة الطائرة طارت الكرة من فوق الشبكة."],
+      ["Runners are jogging in circles around the orange cones.", "يهرول العداؤون في دوائر حول الأقماع البرتقالية."]
+    ],
+    traps: [
+      "❌ خطأ شائع: Walk across the tunnel. ➔ ✅ الصواب: Walk through the tunnel. (النفق محاط من الجوانب).",
+      "❌ خطأ شائع: Dive towards the pool. ➔ ✅ الصواب: Dive into the pool. (دخول الماء يأخذ into)."
+    ],
+    mcqs: [
+      { q: "1. The train passed quickly __________ the mountain tunnel.", opts: ["a. across", "b. through", "c. over", "d. around"], a: 1, why: "النفق (tunnel) مكان محاط من الجوانب، لذا نستخدم through وليس across." },
+      { q: "2. The swimmer dived __________ the cool pool.", opts: ["a. into", "b. around", "c. across", "d. over"], a: 0, why: "الدخول إلى داخل الماء يأخذ حرف الجر into." },
+      { q: "3. In tennis, you hit the ball __________ the net.", opts: ["a. into", "b. under", "c. over", "d. through"], a: 2, why: "الكرة تعبر من فوق الشبكة (the net)، لذا نختار over." }
+    ],
+    dos: [
+      { q: "1. The runner goes (around / into) the orange cones. (Choose)", ans: "around", kw: [["around"]] },
+      { q: "2. Saleh moved (between / towards) the goal to score. (Choose)", ans: "towards", kw: [["towards"]] }
+    ]
+  },
+  {
+    id: "g3", u: 6, ref: "Unit 6 • Lesson 2 (p. 33)",
+    title: "Comparatives and Superlatives",
+    arTitle: "المقارنة بين اثنين (Comparatives) والتفضيل الأعلى (Superlatives)",
+    conceptAr: "نستخدم المقارنة (Comparative) بين طرفين وغالباً يتبعها (than). ونستخدم التفضيل (Superlative) لتمييز واحد من مجموعة وغالباً تسبقه (the) أو (one of the).",
+    formulas: [
+      ["1. صفات قصيرة (مقطع واحد)", "Adj + -er + than  |  the + Adj + -est", "clean ➔ cleaner than ➔ the cleanest"],
+      ["2. مضاعفة الحرف الأخير (CVC)", "hot ➔ hotter ➔ the hottest | big ➔ bigger ➔ the biggest", "ساكن + علة واحد + ساكن"],
+      ["3. المنتهية بـ (-y)", "heavy ➔ heavier ➔ the heaviest", "نقلب y إلى i ثم نضيف er / est"],
+      ["4. صفات طويلة (مقطعان فأكثر)", "more + Adj + than  |  the most + Adj", "modern / serious / polluted / expensive"]
+    ],
+    tblH: ["نوع الصفة", "الأصل", "المقارنة (Comparative)", "التفضيل (Superlative)"],
+    tblR: [
+      ["قصيرة عادية", "clean / large / safe", "cleaner / larger / safer than", "the cleanest / largest / safest"],
+      ["مضاعفة الساكن (CVC)", "hot / big / wet", "hotter / bigger / wetter than", "the hottest / biggest / wettest"],
+      ["منتهية بـ (-y)", "heavy / dry / busy", "heavier / drier / busier than", "the heaviest / driest / busiest"],
+      ["طويلة (2+ مقاطع)", "modern / serious / polluted", "more modern / more serious than", "the most modern / most serious"],
+      ["شاذة (تحفظ!)", "good / bad / far", "better / worse / further than", "the best / the worst / the furthest"]
+    ],
+    exs: [
+      ["A blue whale is larger than a dolphin.", "الحوت الأزرق أكبر من الدلفين."],
+      ["Salma's room is the cleanest room in the house.", "غرفة سلمى هي الغرفة الأنظف في المنزل."],
+      ["July is hotter than March in Kuwait.", "شهر يوليو أشد حرارة من مارس في الكويت."],
+      ["Pollution is one of the most serious problems on Earth.", "التلوث واحد من أخطر المشكلات على الأرض."],
+      ["Solar energy is better for nature than burning coal.", "الطاقة الشمسية أفضل للطبيعة من حرق الفحم."]
+    ],
+    traps: [
+      "❌ خطأ شائع: more larger ➔ ✅ الصواب: larger (يُمنع الجمع بين more و -er).",
+      "⚠️ بعد عبارة (one of the ...) نختار دائماً صيغة التفضيل العليا (most / -est)!"
+    ],
+    mcqs: [
+      { q: "1. Summer in the desert is __________ than spring.", opts: ["a. hot", "b. hoter", "c. hotter", "d. hottest"], a: 2, why: "وجود (than) يعني مقارنة، والصفة hot تنتهي بساكن-علة-ساكن فتضاعف t لتصبح hotter." },
+      { q: "2. Air pollution is one of the __________ problems today.", opts: ["a. serious", "b. more serious", "c. most serious", "d. seriouser"], a: 2, why: "بعد (one of the) نستخدم التفضيل الأعلى، وبما أن serious طويلة نستخدم most serious." },
+      { q: "3. Clean energy is __________ than fossil fuels.", opts: ["a. good", "b. better", "c. best", "d. more good"], a: 1, why: "الصفة good شاذة؛ صيغة المقارنة منها better وليس more good." }
+    ],
+    dos: [
+      { q: "1. The new bag is (heavy) than my old one. (Correct)", ans: "heavier", kw: [["heavier"]] },
+      { q: "2. Salma's room is the (clean) in the house. (Correct)", ans: "cleanest", kw: [["cleanest"]] }
+    ]
+  },
+  {
+    id: "g4", u: 6, ref: "Unit 6 • Lesson 6 (p. 38)",
+    title: "Present Perfect with (since / for)",
+    arTitle: "زمن المضارع التام (have / has + V3) مع since و for",
+    conceptAr: "نستخدم المضارع التام (have/has + التصريف الثالث V3) لأحداث بدأت في الماضي وما زالت مستمرة. نستخدم (since) لنقطة البداية المحددة، و(for) لإجمالي المدة الزمنية.",
+    formulas: [
+      ["1. الإثبات (Affirmative)", "(I/You/We/They) + have + V3  |  (He/She/It) + has + V3", "Amal has lived in Oman since 2014."],
+      ["2. النفي (Negative)", "Subject + haven't / hasn't + V3", "الفعل يبقى تصريفاً ثالثاً V3 حتى بعد النفي!"],
+      ["3. السؤال (Question)", "Have / Has + Subject + V3?", "Have you visited the museum this year?"],
+      ["4. القاعدة الحاسمة", "since + نقطة بداية (2020 / Monday) | for + مدة معدودة (5 years)", "انظر للكلمة بعد الفراغ"]
+    ],
+    tblH: ["الأداة", "الاستخدام", "أمثلة التعبيرات الزمنية"],
+    tblR: [
+      ["since (منذ)", "نقطة البداية في التقويم أو الساعة", "since 2014 • since Monday • since last month • since yesterday"],
+      ["for (لمدة)", "طول المدة الزمنية محسوبة بعدد", "for five years • for twelve years • for two weeks • for a long time"]
+    ],
+    exs: [
+      ["Saleh has studied English since 2020.", "يدرس صالح الإنجليزية منذ عام 2020."],
+      ["Dalal has played the piano for five years.", "تعزف دلال البيانو لمدة خمس سنوات."],
+      ["I haven't seen my best friend since last month.", "لم أرَ صديقي المفضل منذ الشهر الماضي."],
+      ["Have you visited the new science museum this year?", "هل زرت متحف العلوم الجديد هذا العام؟"]
+    ],
+    traps: [
+      "❌ خطأ شائع: He hasn't finish his homework. ➔ ✅ الصواب: He hasn't finished (يبقى V3).",
+      "❌ خطأ شائع: since five years ➔ ✅ الصواب: for five years."
+    ],
+    mcqs: [
+      { q: "1. Amal __________ in Oman since 2014.", opts: ["a. live", "b. lived", "c. has lived", "d. have lived"], a: 2, why: "وجود (since 2014) يتطلب مضارعاً تاماً، والفاعل مفرد (Amal) فيأخذ has lived." },
+      { q: "2. Scientists have protected this reserve __________ ten years.", opts: ["a. since", "b. for", "c. ago", "d. yet"], a: 1, why: "عبارة (ten years) مدة زمنية معدودة فتأخذ for." },
+      { q: "3. I __________ my cousin since last winter.", opts: ["a. hasn't seen", "b. haven't seen", "c. didn't see", "d. don't see"], a: 1, why: "الضمير I يأخذ haven't وليس hasn't، ووجود since يتطلب مضارعاً تاماً." }
+    ],
+    dos: [
+      { q: "1. I have visited the new science museum this year. (Form a question)", ans: "Have you visited the new science museum this year?", kw: [["have", "you", "visited"]] },
+      { q: "2. He has finished his English homework. (Change into negative)", ans: "He hasn't (has not) finished his English homework.", kw: [["hasn't", "finished"], ["has not", "finished"]] }
+    ]
+  },
+  {
+    id: "g5", u: 7, ref: "Unit 7 • Lesson 2 (p. 45)",
+    title: "Relative Pronouns (who, which, where, when, whose)",
+    arTitle: "ضمائر الوصل لربط الجمل (who • which • where • when • whose)",
+    conceptAr: "تربط ضمائر الوصل جملتين في جملة واحدة دون تكرار الضمائر. المفتاح الذهبي: انظر للكلمة التي قبل الفراغ والكلمة التي بعد الفراغ معاً!",
+    formulas: [
+      ["who (للعاقل)", "Person + WHO + Verb / Subject", "A friend who helps others is kind."],
+      ["whose (للملكية)", "Owner + WHOSE + Owned Noun (نحذف his/her/their!)", "He is the boy whose backpack is tidy."],
+      ["which (لغير العاقل)", "Thing / Idea + WHICH + Verb / Subject", "This is the pen which I use."],
+      ["where (مكان) & when (زمان)", "Place + WHERE + S + V (نحذف there!) | Time + WHEN + S + V", "Saturday is the day when we visit grandparents."]
+    ],
+    tblH: ["ضمير الوصل", "قبل الفراغ", "بعد الفراغ", "ماذا نحذف عند الربط؟"],
+    tblR: [
+      ["who", "إنسان عاقل", "فعل أو فاعل", "نحذف (he / she / they)"],
+      ["whose", "صاحب الملكية", "اسم مملوك مباشرة", "نحذف (his / her / their / my)"],
+      ["which", "غير عاقل", "فعل أو فاعل + فعل", "نحذف (it / they)"],
+      ["where", "اسم مكان", "فاعل + فعل داخل المكان", "نحذف (there)"],
+      ["when", "اسم زمان", "فاعل + فعل في ذلك الوقت", "نحذف (then / on that day)"]
+    ],
+    exs: [
+      ["I know a classmate who always arrives on time.", "أعرف زميلاً يصل دائماً في الوقت المحدد."],
+      ["My sister has a friend whose drawings are amazing.", "لأختي صديقة رسوماتها مذهلة."],
+      ["This is the park where we play football at weekends.", "هذه الحديقة حيث نلعب كرة القدم."],
+      ["Saturday is the day when we visit our grandparents.", "السبت هو اليوم الذي نزور فيه أجدادنا."]
+    ],
+    traps: [
+      "❌ خطأ شائع: whose her drawings ➔ ✅ الصواب: whose drawings (احذف her دائماً!).",
+      "❌ خطأ شائع: The park where we play there ➔ ✅ الصواب: احذف there مع where."
+    ],
+    mcqs: [
+      { q: "1. Dr. Sara is a scientist __________ research helps many patients.", opts: ["a. who", "b. which", "c. whose", "d. where"], a: 2, why: "كلمة (research) اسم مملوك للعالمة، لذا نستخدم ضمير الملكية whose." },
+      { q: "2. Evening is the time __________ families relax together.", opts: ["a. where", "b. when", "c. which", "d. who"], a: 1, why: "كلمة (the time) تدل على زمان فيأتي بعدها when." },
+      { q: "3. This is the virtual room __________ students meet hologram teachers.", opts: ["a. which", "b. who", "c. when", "d. where"], a: 3, why: "كلمة (room) مكان وجاء بعدها فاعل وفعل يحدث داخله، فنختار where." }
+    ],
+    dos: [
+      { q: "1. My sister has a friend. Her drawings are amazing. (Join using: whose)", ans: "My sister has a friend whose drawings are amazing.", kw: [["friend", "whose", "drawings"]] },
+      { q: "2. This is the park. We play football there at weekends. (Join using: where)", ans: "This is the park where we play football at weekends.", kw: [["park", "where", "play"]] }
+    ]
+  },
+  {
+    id: "g6", u: 7, ref: "Unit 7 • Lesson 6 (p. 50)",
+    title: "Question Tags (Past Simple)",
+    arTitle: "الأسئلة المذيلة في الماضي البسيط (أليس كذلك؟)",
+    conceptAr: "السؤال المذيل يأتي في نهاية الجملة بعد فاصلة (,) بعكس حالة الجملة: المثبتة (+) تأخذ ذيلاً منفياً (-)، والمنفية (-) تأخذ ذيلاً مثبتاً (+)، ونستخدم ضميراً فقط في الذيل!",
+    formulas: [
+      ["1. مع (was / were) مثبت", "was ➔ wasn't + pronoun?  |  were ➔ weren't + pronoun?", "Prophet Yusuf was patient, wasn't he?"],
+      ["2. مع (wasn't / weren't) منفي", "wasn't ➔ was + pronoun?  |  weren't ➔ were + pronoun?", "You weren't upset, were you?"],
+      ["3. فعل ماضٍ مثبت (V2)", "Subject + V2 ... , didn't + pronoun?", "Mariam finished her homework, didn't she?"],
+      ["4. فعل ماضٍ منفي (didn't)", "Subject + didn't + Verb ... , did + pronoun?", "They didn't study yesterday, did they?"]
+    ],
+    tblH: ["نوع جملة الماضي البسيط", "المثال", "السؤال المذيل"],
+    tblR: [
+      ["was مثبتة (+)", "Prophet Yusuf was patient,", "wasn't he?"],
+      ["weren't منفية (-)", "You weren't upset this morning,", "were you?"],
+      ["فعل ماضٍ مثبت (+)", "Prophet Musa acted with courage,", "didn't he?"],
+      ["فعل ماضٍ منفي بـ didn't (-)", "Layla didn't forget her notebook,", "did she?"]
+    ],
+    exs: [
+      ["Prophet Yusuf was patient and forgiving, wasn't he?", "كان نبي الله يوسف صبوراً ومتسامحاً، أليس كذلك؟"],
+      ["You weren't upset this morning, were you?", "لم تكن منزعجاً هذا الصباح، أليس كذلك؟"],
+      ["Mariam finished her homework early, didn't she?", "أنهت مريم واجبها مبكراً، أليس كذلك؟"],
+      ["They didn't study yesterday, did they?", "لم يدرسوا بالأمس، أليس كذلك؟"]
+    ],
+    traps: [
+      "❌ خطأ شائع: acted with courage, wasn't he? ➔ ✅ الصواب: didn't he? (acted فعل حركة وليس was).",
+      "❌ خطأ شائع: didn't Mariam? ➔ ✅ الصواب: didn't she? (نستخدم الضمير فقط)."
+    ],
+    mcqs: [
+      { q: "1. Salma helped her neighbour yesterday, __________?", opts: ["a. did she", "b. wasn't she", "c. didn't she", "d. doesn't she"], a: 2, why: "الفعل (helped) ماضٍ بسيط مثبت، لذا نستخدم الذيل المنفي didn't she." },
+      { q: "2. You weren't late this morning, __________?", opts: ["a. were you", "b. weren't you", "c. did you", "d. was you"], a: 0, why: "الجملة منفية بـ weren't فيكون الذيل مثبتاً were you." },
+      { q: "3. Prophet Yusuf was calm, __________?", opts: ["a. didn't he", "b. wasn't he", "c. was he", "d. did he"], a: 1, why: "الجملة تحتوي على الفعل المساعد was مثبتاً، فننفيه في الذيل ليصبح wasn't he." }
+    ],
+    dos: [
+      { q: "1. Prophet Musa acted with courage, __________? (Add a question tag)", ans: "didn't he?", kw: [["didn't", "he"]] },
+      { q: "2. They didn't study yesterday, __________? (Add a question tag)", ans: "did they?", kw: [["did", "they"]] }
+    ]
+  },
+  {
+    id: "g7", u: 8, ref: "Unit 8 • Lesson 2 (p. 57)",
+    title: "Reported Speech with Imperatives",
+    arTitle: "الكلام المنقول مع الأوامر والطلبات والنصائح (to / not to + المصدر)",
+    conceptAr: "لنقل أمر أو طلب: نحذف علامات التنصيص وكلمة (Please)، ونربط الأمر المثبت بـ (to + مصدر)، والأمر المنفي المبدوء بـ (Don't) نحذف منه Don't ونربطه بـ (not to + مصدر).",
+    formulas: [
+      ["1. الأمر المثبت (Positive)", "Speaker + told / asked / advised + Object + TO + Base Verb", "The coach told us to drink water."],
+      ["2. النهي المنفي (Don't ...)", "Speaker + told / warned / advised + Object + NOT TO + Base Verb", "She warned us not to share passwords."],
+      ["3. الطلب المهذب (Please)", "نحذف Please ونستخدم asked + مفعول + to / not to + مصدر", "He asked her to close the door."]
+    ],
+    tblH: ["الكلام المباشر (Direct)", "الكلام المنقول (Reported)", "القاعدة"],
+    tblR: [
+      ["\"Use your phone for learning.\"", "The mother told her son to use his phone for learning.", "مثبت ➔ to + مصدر"],
+      ["\"Don't stay up too late.\"", "My father warned me not to stay up too late.", "نهي ➔ not to + مصدر"],
+      ["\"Please close the door quietly.\"", "My brother asked my sister to close the door quietly.", "حذفنا Please"]
+    ],
+    exs: [
+      ["The mother told her son to use his phone for learning.", "أخبرت الأم ابنها أن يستخدم هاتفه للتعلم."],
+      ["The teacher warned students not to share their passwords.", "حذر المعلم الطلاب من مشاركة كلمات المرور."],
+      ["The doctor advised me not to eat a lot of sweets.", "نصحني الطبيب بعدم تناول الكثير من الحلويات."]
+    ],
+    traps: [
+      "❌ خطأ شائع: to not forget ➔ ✅ الصواب: not to forget (كلمة not تسبق to دائماً!).",
+      "❌ خطأ شائع: told me don't eat ➔ ✅ الصواب: told me not to eat."
+    ],
+    mcqs: [
+      { q: "1. \"Please close the door,\" asked Ali. ➔ Ali asked me __________ the door.", opts: ["a. close", "b. closing", "c. to close", "d. closed"], a: 2, why: "الأمر أو الطلب المثبت في الكلام المنقول يأخذ (to + المصدر)." },
+      { q: "2. \"Don't forget your book,\" said Mom. ➔ Mom asked me __________ my book.", opts: ["a. to not forget", "b. not to forget", "c. don't forget", "d. not forgetting"], a: 1, why: "النهي المنفي يأخذ (not to + المصدر) وتأتي not قبل to." },
+      { q: "3. The doctor advised me __________ too many sweets.", opts: ["a. not to eat", "b. don't eat", "c. to not eating", "d. not eat"], a: 0, why: "التركيب الصحيح للنهي المنقول هو (not to + المصدر المجرد)." }
+    ],
+    dos: [
+      { q: "1. \"Don't eat a lot of sweets,\" said the doctor. (Report: The doctor advised me...)", ans: "The doctor advised me not to eat a lot of sweets.", kw: [["not to eat"]] },
+      { q: "2. \"Pass the ball to your teammate,\" said the coach. (Report: The coach told me...)", ans: "The coach told me to pass the ball to my teammate.", kw: [["to pass"]] }
+    ]
+  },
+  {
+    id: "g8", u: 8, ref: "Unit 8 • Lesson 6 (p. 62)",
+    title: "Future Simple Tense (will / won't)",
+    arTitle: "زمن المستقبل البسيط للتوقعات وأحداث الغد (will / won't + المصدر)",
+    conceptAr: "نستخدم المستقبل البسيط (will للإثبات و won't للنفي + الفعل المجرد) للتوقعات المستقبلية. تأتي will مع جميع الضمائر، وإذا جاءت بعدها صفة نضع الفعل (be).",
+    formulas: [
+      ["1. الإثبات (Affirmative)", "Subject + will + Base Verb", "People will travel in flying buses."],
+      ["2. النفي (Negative)", "Subject + will not (won't) + Base Verb", "We won't forget our traditions."],
+      ["3. مع الصفات (will be / won't be)", "Subject + will be / won't be + Adjective", "Haya won't be late tomorrow."],
+      ["4. السؤال (Question)", "Will + Subject + Base Verb?", "Will robots help students in schools?"]
+    ],
+    tblH: ["نوع الدلالة", "الكلمات المفتاحية", "مثال"],
+    tblR: [
+      ["ظروف مستقبلية", "tomorrow • soon • in the future • in 2050 • next summer", "Noura will travel next summer."],
+      ["مع الصفات", "late • cool • faster • safe (تحتاج be)", "Haya won't be late tomorrow."]
+    ],
+    exs: [
+      ["In the future, people will use flying buses between cities.", "في المستقبل سيستخدم الناس الحافلات الطائرة."],
+      ["Haya won't be late tomorrow; school starts at 7 a.m.", "لن تتأخر هيا غداً؛ المدرسة تبدأ السابعة."],
+      ["Will farmers grow plants in the desert? — Yes, they will.", "هل سيزرع المزارعون نباتات في الصحراء؟ — نعم."]
+    ],
+    traps: [
+      "❌ خطأ شائع: Haya won't late tomorrow. ➔ ✅ الصواب: Haya won't be late tomorrow. (الصفة تحتاج be!).",
+      "❌ خطأ شائع: Do farmers will grow plants? ➔ ✅ الصواب: Will farmers grow plants?"
+    ],
+    mcqs: [
+      { q: "1. In 2050, underground trains __________ long distances in minutes.", opts: ["a. travelled", "b. will travel", "c. travels", "d. travelling"], a: 1, why: "عبارة (In 2050) تدل على المستقبل فنستخدم (will + المصدر)." },
+      { q: "2. Haya __________ late for school tomorrow.", opts: ["a. won't", "b. won't be", "c. doesn't be", "d. isn't will"], a: 1, why: "كلمة (late) صفة وليست فعلاً، لذلك يجب وضع الفعل المجرد (be) بعد won't." },
+      { q: "3. __________ robots clean plastic waste one day?", opts: ["a. Do", "b. Are", "c. Will", "d. Have"], a: 2, why: "عبارة (one day) تشير للمستقبل فنسأل بـ Will." }
+    ],
+    dos: [
+      { q: "1. Farmers will grow plants in the desert. (Form a question)", ans: "Will farmers grow plants in the desert?", kw: [["will", "farmers", "grow"]] },
+      { q: "2. Ali will work as a doctor when he grows up. (Make negative)", ans: "Ali won't (will not) work as a doctor when he grows up.", kw: [["won't", "work"], ["will not", "work"]] }
+    ]
+  }
+];
+
+/* ============================================================================
+   2. UNITS 5–8 LESSONS (WITH FIXED TEXTBOOK PHRASING & LISTENING SENTENCES)
+   ============================================================================ */
+const UNITS = [
+  {
+    num: 5, icon: "🌿", title: "Healthy Habits for Lifelong Wellness", arTitle: "الوحدة الخامسة: عادات صحية لعافية تدوم مدى الحياة",
+    lessons: [
+      {
+        id: "u5l1", num: "Lesson 1", skill: "Reading", title: "Healthy Habits: Body and Mind (pp. 19–20)",
+        arHint: "التوازن بين التغذية السليمة وشرب الماء والنوم الكافي لصحة الجسم والعقل.",
+        vocab: ["strength", "well-being", "balance", "calm", "proper", "concentration", "nutrient", "function", "limit", "tiredness", "repair", "stress", "completely", "steady"],
+        passage: "Good health gives us the strength to study, work, and enjoy life. True well-being means living in balance through healthy eating and proper rest.\n\nA balanced diet supports growth and improves concentration. Fruits, vegetables, and whole grains provide vitamins and nutrients. Drinking enough water helps the body function correctly, while limiting sugar and junk food prevents tiredness.\n\nDuring sleep, the body repairs itself and the mind organises thoughts. Sleeping eight hours reduces stress and helps us wake up calm and energetic.",
+        mcqs: [
+          { q: "1. What is the main idea of the passage?", opts: ["a. Only water matters", "b. Healthy habits improve both body and mind", "c. Junk food gives focus", "d. Sleep causes stress"], a: 1, why: "القطعة تتحدث عن التغذية والنوم والماء وتأثيرها معاً على الجسم والعقل." },
+          { q: "2. The word 'improves' means:", opts: ["a. stops suddenly", "b. makes better", "c. forgets", "d. breaks"], a: 1, why: "الفعل improve يعني يُحسّن أو يجعل الشيء أفضل (makes better)." }
+        ],
+        dos: [
+          { q: "3. During deep sleep, the body rests and recovers __________ for the next day. (limit / completely)", ans: "completely", kw: [["completely"]] },
+          { q: "4. To stay healthy, we should __________ sugar and junk food. (limit / main)", ans: "limit", kw: [["limit"]] }
+        ]
+      },
+      { id: "u5l2", num: "Lesson 2", skill: "Grammar", title: "Be + used to + -ing (p. 21)", gramId: "g1" },
+      {
+        id: "u5l3", num: "Lesson 3", skill: "Listening", title: "Smart Digital Living (Track 5.1 - p. 22)",
+        arHint: "استمع للنص الصوتي جملة بجملة أو ارفع الملف الصوتي الرسمي من جهازك.",
+        audio: [
+          "Track 5.1: Healthy Digital Habits.",
+          "Using screens without balance causes poor sleep and stress.",
+          "A sleep-tracking app helps people rest better at night.",
+          "A fitness app tracks daily steps and motivates regular exercise.",
+          "A wellness reminder app reminds you to stand, walk, and drink water.",
+          "Always put phones away one hour before bed!"
+        ],
+        mcqs: [
+          { q: "1. How does a fitness app help you?", opts: ["a. Orders sweets", "b. Tracks daily steps and motivates exercise", "c. Blocks sleep", "d. Increases stress"], a: 1, why: "ورد في النص أن تطبيق اللياقة يتتبع الخطوات اليومية ويحفز على الرياضة." },
+          { q: "2. Healthier swap for 'Watching videos for hours before sleep':", opts: ["a. Texting at lunch", "b. Putting phone away 1 hour before bed and reading", "c. Playing loud games", "d. Eating crisps"], a: 1, why: "إبعاد الهاتف قبل النوم بساعة يساعد على نوم هادئ." }
+        ]
+      },
+      {
+        id: "u5l4", num: "Lesson 4", skill: "Speaking", title: "Community Well-Being in Kuwait (p. 23)",
+        arHint: "أنشطة العافية المجتمعية في الكويت مثل الماراثون وحملات إفطار صائم.",
+        passage: "In Kuwait, people join beach marathons for fresh air and strength. During Ramadan, families share meals with people in need, making hearts feel calm and thankful. Students also play sports to build teamwork.",
+        speak: "Our project is called Healthy Break. We walk and talk during break time to keep our bodies and minds active.",
+        mcqs: [{ q: "1. Helping others during Ramadan makes the heart feel:", opts: ["a. calm and thankful", "b. tired", "c. stressed", "d. angry"], a: 0, why: "العطاء ومشاركة الطعام يمنحان القلب الهدوء والامتنان." }]
+      },
+      {
+        id: "u5l5", num: "Lesson 5", skill: "Reading", title: "The Power of Sports (pp. 24–25)",
+        arHint: "دور الرياضات الجماعية والفردية والذهنية في بناء الشخصية واللياقة.",
+        vocab: ["control", "emotion", "dynamic", "decision", "individual", "courage", "depend on", "achieve", "strategically", "leadership", "teammate", "rise", "failure", "victory"],
+        passage: "Dynamic team sports like football teach teamwork and quick decisions. Individual sports like swimming require self-control and courage because players depend on personal effort. Mental sports such as chess train the brain to think strategically. Captains show leadership, losing teaches us to rise after failure, and respect matters more than victory.",
+        mcqs: [{ q: "1. Which sport trains the brain to think strategically?", opts: ["a. Running", "b. Chess", "c. Swimming", "d. Diving"], a: 1, why: "الشطرنج (Chess) رياضة ذهنية تدرب العقل على التفكير الاستراتيجي." }],
+        dos: [
+          { q: "2. Opposite of 'fear' from the text:", ans: "courage", kw: [["courage"]] },
+          { q: "3. Opposite of 'defeat' from the text:", ans: "victory", kw: [["victory"]] }
+        ]
+      },
+      { id: "u5l6", num: "Lesson 6", skill: "Grammar", title: "Prepositions of Movement (p. 26)", gramId: "g2" },
+      {
+        id: "u5l7", num: "Lesson 7", skill: "Writing", title: "Report: Live Well, Feel Strong (pp. 27–28)",
+        writing: {
+          prompt: "Plan and write a two-paragraph report discussing healthy habits that improve well-being and explaining how playing sports keeps our bodies strong and active.",
+          p1H: "Paragraph 1: Healthy habits for well-being", p2H: "Paragraph 2: Sports benefits for body & mind",
+          p1M: "Following healthy daily habits improves our overall well-being. Eating fruits, vegetables, and whole grains supplies vitamins and nutrients. In addition, drinking plenty of water and sleeping eight hours repair the body and reduce stress.",
+          p2M: "Playing regular sports keeps us physically strong and mentally sharp. Team sports like football build teamwork, swimming teaches courage, and chess trains the brain to think strategically. In conclusion, healthy habits and sports lead to lifelong wellness."
+        }
+      }
+    ]
+  },
+  {
+    num: 6, icon: "🌍", title: "The Earth's Voice: Climate Change & Animal Survival", arTitle: "الوحدة السادسة: تغير المناخ وبقاء الحيوانات",
+    lessons: [
+      {
+        id: "u6l1", num: "Lesson 1", skill: "Reading", title: "Climate Change: Warning Signs (pp. 31–32)",
+        vocab: ["release", "global", "temperature", "creature", "flood", "damage", "coastal", "drought", "produce", "crop", "expensive", "disturb", "unpredictable"],
+        passage: "Burning coal, oil, and gas releases gases that trap heat and make global temperatures rise. Melting polar ice raises sea levels and causes coastal floods. Rare rainfall causes droughts, so farmers produce fewer crops and food becomes expensive. Saving energy, recycling, planting trees, and solar panels help heal Earth.",
+        mcqs: [{ q: "1. Long dry periods with rare rainfall are called:", opts: ["a. floods", "b. droughts", "c. coasts", "d. crops"], a: 1, why: "الجفاف (droughts) يعني فترات طويلة بلا مطر." }],
+        dos: [{ q: "2. Weather has become more __________ as seasons change fast. (coastal / unpredictable)", ans: "unpredictable", kw: [["unpredictable"]] }]
+      },
+      { id: "u6l2", num: "Lesson 2", skill: "Grammar", title: "Comparatives & Superlatives (p. 33)", gramId: "g3" },
+      {
+        id: "u6l3", num: "Lesson 3", skill: "Listening", title: "Protecting Nature in Different Climates (6.1 - p. 34)",
+        audio: [
+          "Track 6.1: Protecting Nature in Different Climates.",
+          "In Kuwait's desert climate, schools plant native trees to cool the air and save water.",
+          "In Oman's coastal climate, communities clean beaches and families collect winter rainwater wisely.",
+          "In Greenland's polar climate, melting ice affects polar bears, so scientists monitor ice and reduce pollution."
+        ],
+        mcqs: [
+          { q: "1. In Kuwait, people plant trees to cool the air.", opts: ["True", "False"], a: 0, why: "صحيح، المدارس في الكويت تزرع الأشجار المحلية لتبريد الهواء." },
+          { q: "2. In Oman, families waste winter rainwater.", opts: ["True", "False"], a: 1, why: "خطأ، العائلات في عُمان تجمع مياه الأمطار الشتوية بحكمة." }
+        ]
+      },
+      {
+        id: "u6l4", num: "Lesson 4", skill: "Speaking", title: "Kuwait's Weather Forecast (p. 35)",
+        passage: "Today in Kuwait the weather will be hot and dry, reaching 47°C with dusty winds. Stay indoors during midday and drink plenty of water. Tomorrow will be cooler with clear skies.",
+        speak: "Today is hotter than yesterday, so you should stay indoors at midday and drink plenty of water.",
+        mcqs: [{ q: "1. On a 47°C dusty day, people should:", opts: ["a. Stay indoors at midday and drink water", "b. Run in direct sunlight", "c. Stop drinking water", "d. Wear heavy wool"], a: 0, why: "البقاء في الداخل وقت الظهيرة وشرب الماء يحميان من ضربات الشمس." }]
+      },
+      {
+        id: "u6l5", num: "Lesson 5", skill: "Reading", title: "Nature's Survivors (pp. 36–37)",
+        vocab: ["habitat", "adapt", "store", "cope", "harsh", "severely", "native", "chemical", "recover", "polluted", "dry up", "lay", "further", "zone", "securely"],
+        passage: "Camels store fat in their humps to cope with harsh deserts. Bees fly early while farmers plant native flowers and use fewer chemical sprays to help bee populations recover. Volunteers clean polluted ponds so frogs can lay eggs. Polar bears swim longer distances as ice melts, while scientists create safe zones where wildlife lives securely.",
+        mcqs: [
+          { q: "1. Opposite of 'melts' is:", opts: ["a. warms", "b. freezes", "c. dries", "d. grows"], a: 1, why: "عكس يذوب (melts) هو يتجمد (freezes)." },
+          { q: "2. Natural home of an animal or plant:", opts: ["a. habitat", "b. drought", "c. chemical", "d. crop"], a: 0, why: "الموطن الطبيعي للحيوان أو النبات يُسمى habitat." }
+        ]
+      },
+      { id: "u6l6", num: "Lesson 6", skill: "Grammar", title: "Present Perfect: since / for (p. 38)", gramId: "g4" },
+      {
+        id: "u6l7", num: "Lesson 7", skill: "Writing", title: "Report: Climate Change Solutions (pp. 39–40)",
+        writing: {
+          prompt: "Plan and write a two-paragraph report explaining how climate change has affected the environment and how we can protect the Earth.",
+          p1H: "Paragraph 1: How climate change affected Earth", p2H: "Paragraph 2: How we can protect the environment",
+          p1M: "Climate change has seriously affected our planet. Burning fossil fuels makes global temperatures rise and melts polar ice, causing coastal floods. Also, long droughts dry up soil and endanger wild animals.",
+          p2M: "Fortunately, communities can work together to protect the Earth. We should save water and electricity, use clean solar energy, recycle waste, and plant native trees. In conclusion, mindful actions keep our planet safe."
+        }
+      }
+    ]
+  },
+  {
+    num: 7, icon: "🌳", title: "Qualities That Help Us Grow", arTitle: "الوحدة السابعة: صفات وقيم تساعدنا على النمو",
+    lessons: [
+      {
+        id: "u7l1", num: "Lesson 1", skill: "Reading", title: "Great Qualities, Greater Community (pp. 43–44)",
+        vocab: ["behaviour", "observe", "behave", "relative", "quality", "self-discipline", "openly", "sensible", "cooperation", "helpfulness", "welcoming"],
+        passage: "Children observe adults and relatives. Individual qualities like self-discipline, confidence when speaking openly, and organisation help us make sensible choices. Social qualities like cooperation, waiting calmly in queues, respect, and helpfulness make society safer and more welcoming.",
+        mcqs: [{ q: "1. 'cooperate' means:", opts: ["a. work together", "b. argue", "c. ignore", "d. waste"], a: 0, why: "الفعل cooperate يعني يتعاون أو يعمل معاً (work together)." }],
+        dos: [{ q: "2. Mariam spoke __________ about her school goals. (openly / relative)", ans: "openly", kw: [["openly"]] }]
+      },
+      { id: "u7l2", num: "Lesson 2", skill: "Grammar", title: "Relative Pronouns (p. 45)", gramId: "g5" },
+      {
+        id: "u7l3", num: "Lesson 3", skill: "Listening", title: "Strong Qualities, Strong Women (7.1 - p. 46)",
+        audio: [
+          "Track 7.1: Strong Qualities, Strong Women.",
+          "Lara admires Khadija, may Allah be pleased with her, for wisdom, generosity, and faithfulness.",
+          "Ahmed admires Mama Anisa for kindness and patience in educating Kuwaiti children.",
+          "Reem admires Dr. Sara for perseverance in scientific research."
+        ],
+        mcqs: [{ q: "1. Mama Anisa is admired as an educator for her:", opts: ["a. kindness and patience", "b. anger", "c. haste", "d. jealousy"], a: 0, why: "ذُكر في الاستماع أن ماما أنيسة معروفة بلطفها وصبرها في تعليم الأطفال." }]
+      },
+      {
+        id: "u7l4", num: "Lesson 4", skill: "Speaking", title: "Everyday Role Models (p. 47)",
+        passage: "Salma: I admire my neighbour who collected food and clothes for a needy family.\nFatma: Do you mean she organised a small community campaign?\nSalma: Yes, exactly!",
+        speak: "I really admire my teacher because she shows patience and kindness every day.",
+        mcqs: [{ q: "1. Which sentence is a clarification question?", opts: ["a. Yes, exactly!", "b. Do you mean she organised a small community campaign?", "c. That's kind!", "d. I admire her."], a: 1, why: "عبارة (Do you mean ...?) تُستخدم لطلب التوضيح والتأكد من الفهم." }]
+      },
+      {
+        id: "u7l5", num: "Lesson 5", skill: "Reading", title: "Stories of Strength and Faith (pp. 48–49)",
+        vocab: ["reveal", "forgiveness", "noble", "ignore", "injustice", "defend", "honestly", "sincere", "jealous", "hardship", "truthful", "wrongly", "mercy"],
+        passage: "Prophet Musa (peace be upon him) refused to ignore injustice, defended a weak man with courage, worked honestly, and helped others with sincere care. Prophet Yusuf (peace be upon him) faced hardship and jealousy, yet stayed truthful, calm, and chose mercy and forgiveness.",
+        mcqs: [{ q: "1. Prophet Yusuf responded to people who treated him wrongly with:", opts: ["a. mercy and forgiveness", "b. anger", "c. revenge", "d. jealousy"], a: 0, why: "قابل نبي الله يوسف الإساءة بالرحمة والعفو والتسامح." }]
+      },
+      { id: "u7l6", num: "Lesson 6", skill: "Grammar", title: "Question Tags: Past Simple (p. 50)", gramId: "g6" },
+      {
+        id: "u7l7", num: "Lesson 7", skill: "Writing", title: "Report: Qualities We Admire (pp. 51–52)",
+        writing: {
+          prompt: "Plan and write a two-paragraph report describing qualities that make people special and showing how they are reflected in everyday life.",
+          p1H: "Paragraph 1: Qualities that make people special", p2H: "Paragraph 2: How qualities appear in daily actions",
+          p1M: "Noble personal and social qualities make people truly special. Self-discipline, honesty, patience, and forgiveness help us act responsibly during difficulties and earn everyone's trust.",
+          p2M: "These positive qualities appear clearly in everyday actions. Kind students listen politely and cooperate in groups, while helpful neighbours assist elders and solve problems peacefully. In conclusion, good qualities build a welcoming community."
+        }
+      }
+    ]
+  },
+  {
+    num: 8, icon: "🚀", title: "Today's Technology, Tomorrow's World", arTitle: "الوحدة الثامنة: تكنولوجيا اليوم وعالم الغد",
+    lessons: [
+      {
+        id: "u8l1", num: "Lesson 1", skill: "Reading", title: "Shaping Our World Through Innovation (pp. 55–56)",
+        vocab: ["innovation", "printing press", "intelligent", "practical", "interactive", "explore", "visually", "skilfully", "automatically", "adjust", "remotely", "assistant", "system", "advise"],
+        passage: "Classrooms use interactive boards and tablets so learners explore texts visually while teachers skilfully guide lessons. Hospitals use advanced machines for safe operations, and farmers adjust watering systems to save water. Smart homes turn lights on automatically and let families check cameras remotely.",
+        mcqs: [{ q: "1. Main idea of the passage:", opts: ["a. Innovation supports schools, health, farms, and homes", "b. Only homes use tech", "c. Tablets replace teachers", "d. Tech wastes time"], a: 0, why: "القطعة تشمل دور الابتكار في المدارس والمستشفيات والمزارع والمنازل الذكية." }],
+        dos: [{ q: "2. Farmers __________ watering systems to save water. (adjust / visually)", ans: "adjust", kw: [["adjust"]] }]
+      },
+      { id: "u8l2", num: "Lesson 2", skill: "Grammar", title: "Reported Speech: Imperatives (p. 57)", gramId: "g7" },
+      {
+        id: "u8l3", num: "Lesson 3", skill: "Listening", title: "Discoveries Behind Today's Tech (8.1 - p. 58)",
+        audio: [
+          "Track 8.1: Discoveries Behind Today's Technology.",
+          "Al-Khwarizmi developed algebra and algorithms, powering modern computers.",
+          "Ibn al-Haytham studied light and vision, inspiring modern cameras.",
+          "Al-Biruni measured Earth accurately, supporting modern GPS geography.",
+          "Ismail al-Jazari built automatic clocks and machines, inspiring robotics!"
+        ],
+        mcqs: [
+          { q: "1. Whose algorithms power modern computers?", opts: ["a. Ibn al-Haytham", "b. Al-Khwarizmi", "c. Al-Jazari", "d. Al-Biruni"], a: 1, why: "الخوارزمي هو مؤسس علم الجبر والخوارزميات." },
+          { q: "2. Ibn al-Haytham's optics research led to modern:", opts: ["a. cameras", "b. ploughs", "c. boats", "d. tents"], a: 0, why: "أبحاث ابن الهيثم في الضوء والبصريات ألهمت اختراع الكاميرات." }
+        ]
+      },
+      {
+        id: "u8l4", num: "Lesson 4", skill: "Speaking", title: "Technology in Our Daily Lives (p. 59)",
+        passage: "A: I use my phone daily for homework, but people should spend less time online.\nB: I agree. We should take breaks and enjoy real family time.",
+        speak: "I agree. You shouldn't use screens late at night because proper sleep is important.",
+        mcqs: [{ q: "1. Best phrase for polite advice:", opts: ["a. You should take regular breaks from screens.", "b. Stop talking!", "c. Phones are bad.", "d. Never study."], a: 0, why: "نستخدم (You should...) لتقديم نصيحة مهذبة." }]
+      },
+      {
+        id: "u8l5", num: "Lesson 5", skill: "Reading", title: "Technology in the Future World (pp. 60–61)",
+        vocab: ["artificial intelligence", "advance", "dome", "generate", "crack", "impressive", "drone", "underground", "upgrade", "hologram", "virtual", "interact", "digitally", "instantly", "possibility"],
+        passage: "Supported by artificial intelligence, future cities may have weather-control domes, desert-cleaning robots, flying buses, delivery drones, and hyper-speed underground trains. Students may interact with 3D hologram teachers in virtual classrooms while smart health mirrors check sleep digitally.",
+        dos: [
+          { q: "1. A 3D image made of light appearing in the air:", ans: "hologram", kw: [["hologram"]] },
+          { q: "2. A large curved roof covering a city area:", ans: "dome", kw: [["dome"]] },
+          { q: "3. A small flying machine carrying packages:", ans: "drone", kw: [["drone"]] }
+        ]
+      },
+      { id: "u8l6", num: "Lesson 6", skill: "Grammar", title: "Future Simple: will / won't (p. 62)", gramId: "g8" },
+      {
+        id: "u8l7", num: "Lesson 7", skill: "Writing", title: "Report: Tech Today & Tomorrow (pp. 63–64)",
+        writing: {
+          prompt: "Plan and write a two-paragraph report describing how technology is part of your daily life nowadays and how you imagine it in the future.",
+          p1H: "Paragraph 1: Technology in daily life nowadays", p2H: "Paragraph 2: Future technology & wise use",
+          p1M: "Nowadays, smart technology makes daily routines faster and easier. At school we use interactive boards and tablets to study visually, while smart homes adjust AC automatically and cameras work remotely.",
+          p2M: "In the future, artificial intelligence will transform cities. People will ride flying buses and underground trains, drones will deliver orders instantly, and hologram teachers will lead virtual lessons. However, we will always use technology wisely."
+        }
+      }
+    ]
+  }
+];
+
+/* ============================================================================
+   3. 6 COMPLETE 60-MARK TERM 2 MOCK EXAMS (DIFFICULTY LEVELS + EXPLANATIONS)
+   ============================================================================ */
+const EXAMS = [
+  {
+    id: "ex1", num: 1, level: "شامل • متوسط", badge: "نموذج 1 • الجهراء", title: "Al-Jahra Educational Area — Grade 7B Term 2 Mock Exam",
+    vMcq: [
+      { q: "1. Eating fresh vegetables and whole grains provides our bodies with essential __________.", opts: ["a. nutrients", "b. cracks", "c. droughts", "d. incidents"], a: 0, why: "الخضروات والحبوب تمد الجسم بالعناصر الغذائية (nutrients)." },
+      { q: "2. Weather has become more __________ because global temperatures are rising fast.", opts: ["a. welcoming", "b. unpredictable", "c. virtual", "d. sincere"], a: 1, why: "تغير المناخ يجعل الطقس متقلباً وغير متوقع (unpredictable)." },
+      { q: "3. Starting homework on time before playing games shows strong __________.", opts: ["a. injustice", "b. flood", "c. self-discipline", "d. tiredness"], a: 2, why: "إنجاز الواجب قبل اللعب يدل على الانضباط الذاتي (self-discipline)." },
+      { q: "4. Families can monitor home security cameras __________ using a mobile app.", opts: ["a. remotely", "b. wrongly", "c. severely", "d. unfairly"], a: 0, why: "متابعة الكاميرات عبر الهاتف تتم عن بُعد (remotely)." }
+    ],
+    vBank: ["adapt", "limit", "forgiveness", "upgrade", "courage"],
+    vFill: [
+      { q: "5. Doctors advise us to __________ sugar and junk food to avoid tiredness.", ans: "limit" },
+      { q: "6. Desert animals have special features to __________ to harsh dry weather.", ans: "adapt" },
+      { q: "7. Choosing __________ instead of anger brings peace to the community.", ans: "forgiveness" },
+      { q: "8. Engineers will __________ underground trains often to improve speed and safety.", ans: "upgrade" }
+    ],
+    pTitle: "Tariq's Balanced Lifestyle",
+    passage: "Six months ago, Tariq was a Grade Seven student in Kuwait who felt tired every morning at school. He stayed up late watching videos on his phone and drank fizzy drinks instead of water. Because he slept less than six hours, his concentration in math and science lessons was weak.\n\nOne day, his PE coach advised the class to build steady healthy habits. Tariq decided to change his routine. He used a sleep-tracking app, turned off screens one hour before bed, and ate colourful salads and fruits. He also carried a reusable water bottle everywhere.\n\nIn addition, Tariq joined the school volleyball team and the chess club. Volleyball taught him quick teamwork, while chess trained his brain to think strategically and stay calm. Even when his team lost, he shook hands respectfully. Today, Tariq feels energetic and inspires his classmates.",
+    rcMcq: [
+      { q: "9. The best title for this passage is:", opts: ["a. Buying New Phones", "b. Healthy Habits for Body and Mind", "c. Building Boats", "d. Fizzy Drinks"], a: 1, why: "النص يركز على تحول طارق لعادات صحية ورياضية أفادت جسمه وعقله." },
+      { q: "10. The word 'steady' in paragraph 2 means:", opts: ["a. regular and continuous", "b. sudden and unfair", "c. polluted", "d. virtual"], a: 0, why: "كلمة steady تعني منتظم ومستمر (regular and continuous)." },
+      { q: "11. The pronoun 'he' in paragraph 3 ('he shook hands') refers to:", opts: ["a. the PE coach", "b. Tariq", "c. his father", "d. a doctor"], a: 1, why: "الضمير يعود على طارق الذي كان يتحدث عنه السياق." },
+      { q: "12. Why was Tariq's concentration weak six months ago?", opts: ["a. He slept early.", "b. He stayed up late on his phone and slept less than six hours.", "c. He played chess.", "d. He drank water."], a: 1, why: "ذُكر في الفقرة الأولى أنه نام أقل من 6 ساعات بسبب السهر على الهاتف." },
+      { q: "13. According to the passage, which statement is TRUE?", opts: ["a. Chess trained Tariq to think strategically.", "b. Tariq refused to shake hands after losing.", "c. Volleyball is a mental board game.", "d. Tariq still stays up late."], a: 0, why: "ورد صراحة أن الشطرنج درّبه على التفكير الاستراتيجي." },
+      { q: "14. The writer's main purpose is to:", opts: ["a. show how balanced routines and sports improve a student's life.", "b. advertise video games.", "c. warn about coastal floods.", "d. sell sports shoes."], a: 0, why: "الهدف هو إظهار أثر الروتين الصحي والرياضة على حياة الطالب." }
+    ],
+    rcOpen: [
+      { q: "15. What digital habit did Tariq follow before bedtime?", ans: "He used a sleep-tracking app and turned off screens one hour before bed.", kw: [["sleep", "app"], ["turned off", "screens"], ["one hour"]] },
+      { q: "16. What did playing volleyball teach Tariq?", ans: "It taught him quick teamwork and respect.", kw: [["teamwork"], ["respect"]] }
+    ],
+    gMcq: [
+      { q: "17. Salma is used to __________ up early at 6:00 a.m.", opts: ["a. wake", "b. wakes", "c. waking", "d. woke"], a: 2, why: "بعد (is used to) يأتي الفعل مضافاً له (ing)." },
+      { q: "18. Air pollution is one of the __________ problems in big cities.", opts: ["a. serious", "b. more serious", "c. seriouser", "d. most serious"], a: 3, why: "بعد (one of the) نختار صيغة التفضيل الأعلى most serious." },
+      { q: "19. This is the quiet library __________ we read stories during break.", opts: ["a. who", "b. where", "c. whose", "d. when"], a: 1, why: "المكتبة مكان يحدث بداخله القراءة فنستخدم where." },
+      { q: "20. In the future, delivery drones __________ packages above traffic.", opts: ["a. will carry", "b. carried", "c. carries", "d. carrying"], a: 0, why: "عبارة (In the future) تتطلب المستقبل البسيط will + المصدر." }
+    ],
+    gDo: [
+      { q: "21. \"Don't share your password online,\" said the teacher. (Report: The teacher warned us...)", ans: "The teacher warned us not to share our password online.", kw: [["not to share"]] },
+      { q: "22. My uncle has lived in Kuwait City (since / for) 2015. (Choose)", ans: "since", kw: [["since"]] }
+    ],
+    wPrompt: "\"Living a healthy life means following good habits and staying active through sports.\" Plan and write a report of two paragraphs (not less than 8 sentences) discussing healthy habits for well-being and how sports keep our bodies strong.",
+    wGuides: ["balance", "nutrients", "sleep", "stress", "teamwork", "courage", "strategically", "well-being"],
+    p1H: "Paragraph 1: Healthy habits that improve well-being", p2H: "Paragraph 2: How sports keep body and mind strong",
+    wModel: {
+      p1_t: "Following healthy daily habits plays the biggest role in improving our well-being.",
+      p1_d: "Eating balanced meals rich in nutrients, drinking plenty of water, and sleeping eight hours repair the body and reduce stress.",
+      p1_c: "Therefore, good nutrition and rest keep us calm and focused.",
+      p2_t: "Playing regular sports also keeps us physically strong and mentally active.",
+      p2_d: "Team sports build teamwork, swimming builds courage, and chess trains us to think strategically.",
+      p2_c: "In conclusion, healthy routines and sports lead to lifelong wellness.",
+      full: "Following healthy daily habits plays the biggest role in improving our overall well-being. First, eating fruits, vegetables, and whole grains supplies our bodies with essential vitamins and nutrients. In addition, drinking plenty of water helps the body function correctly, while sleeping eight hours repairs muscles and reduces stress. Therefore, good nutrition and proper rest keep our minds calm.\n\nPlaying regular sports also keeps our bodies strong and active. Dynamic team sports like football teach teamwork and quick decisions, while swimming builds courage. Moreover, mental sports such as chess train the brain to think strategically. In conclusion, combining healthy habits with sports leads to lifelong wellness."
+    }
+  },
+  {
+    id: "ex2", num: 2, level: "شامل • متوسط", badge: "نموذج 2 • مبارك الكبير", title: "Mubarak Al-Kabeer Area — Grade 7B Term 2 Mock Exam",
+    vMcq: [
+      { q: "1. Burning coal and oil __________ gases that trap heat in the atmosphere.", opts: ["a. releases", "b. repairs", "c. forgives", "d. defends"], a: 0, why: "حرق الوقود يطلق (releases) غازات تحبس الحرارة." },
+      { q: "2. Good team captains show wise __________ and support their teammates.", opts: ["a. failure", "b. drought", "c. leadership", "d. crack"], a: 2, why: "قائد الفريق يظهر قيادة حكيمة (leadership)." },
+      { q: "3. Waiting calmly in queues shows respect and social __________.", opts: ["a. injustice", "b. cooperation", "c. hologram", "d. flood"], a: 1, why: "الانتظار بهدوء في الطابور يدل على التعاون الاجتماعي (cooperation)." },
+      { q: "4. In smart homes, hallway lights turn on __________ when you walk in.", opts: ["a. automatically", "b. wrongly", "c. unfairly", "d. severely"], a: 0, why: "الأضواء الذكية تعمل تلقائياً (automatically)." }
+    ],
+    vBank: ["polluted", "coastal", "explore", "sincere", "dome"],
+    vFill: [
+      { q: "5. Rising sea levels cause floods that damage roads and __________ homes.", ans: "coastal" },
+      { q: "6. Volunteers cleaned the __________ pond so frogs could survive safely.", ans: "polluted" },
+      { q: "7. Classroom tablets help students __________ 3D maps visually.", ans: "explore" },
+      { q: "8. Prophet Musa helped people with __________ care, so everyone trusted him.", ans: "sincere" }
+    ],
+    pTitle: "Kuwait's Green Oasis Campaign",
+    passage: "Desert summers have become hotter and dust storms occur more often because of global climate change. When rainfall is rare, desert soil dries up and native plants struggle to grow.\n\nTo protect nature, several intermediate schools in Kuwait started the 'Green Oasis' campaign. Every Saturday since October, students and teachers have planted native desert trees around schools and reserves because native trees cope well with heat and need little water.\n\nThe students also used solar-powered watering sensors that adjust water drops carefully without waste. Soon, birds and honeybees returned to the shaded gardens, and courtyard temperatures became cooler. Their teamwork proved that mindful youth actions can heal the environment.",
+    rcMcq: [
+      { q: "9. The best title for this passage is:", opts: ["a. Arctic Ice", "b. Youth Planting a Greener Kuwait", "c. Underground Trains", "d. Indoor Games"], a: 1, why: "القطعة تتحدث عن حملة طلابية لتشجير الكويت." },
+      { q: "10. The phrasal verb 'dries up' in paragraph 1 means:", opts: ["a. becomes completely dry", "b. fills with rain", "c. freezes", "d. grows fast"], a: 0, why: "dry up يعني يجف تماماً." },
+      { q: "11. The word 'Their' in paragraph 3 refers to:", opts: ["a. dust storms", "b. students and teachers", "c. birds", "d. cars"], a: 1, why: "الضمير يعود على الطلاب والمعلمين." },
+      { q: "12. Why did students choose native desert trees?", opts: ["a. They need huge water.", "b. They cope well with heat and need little water.", "c. They grow in snow.", "d. They block solar panels."], a: 1, why: "الأشجار المحلية تتحمل الحرارة وتحتاج ماءً قليلاً." },
+      { q: "13. Which statement is NOT TRUE?", opts: ["a. Solar sensors prevented water waste.", "b. Birds and bees returned.", "c. Courtyards became cooler.", "d. The campaign wasted water carelessly."], a: 3, why: "الحملة لم تهدر الماء بل استخدمت حساسات ذكية لترشيده." },
+      { q: "14. The writer's purpose is to:", opts: ["a. encourage cooperation to protect the desert environment.", "b. teach chess rules.", "c. sell smartphones.", "d. describe space travel."], a: 0, why: "الهدف تشجيع التعاون لحماية البيئة الصحراوية." }
+    ],
+    rcOpen: [
+      { q: "15. How do the solar-powered sensors save water?", ans: "They adjust water drops carefully without waste.", kw: [["adjust"], ["drops", "waste"]] },
+      { q: "16. What happened soon after planting the native trees?", ans: "Birds and honeybees returned, and courtyard temperatures became cooler.", kw: [["birds", "bees"], ["cooler"]] }
+    ],
+    gMcq: [
+      { q: "17. The football player ran fast __________ the green field.", opts: ["a. into", "b. across", "c. under", "d. between"], a: 1, why: "الملعب سطح مفتوح فنستخدم across." },
+      { q: "18. My teacher has worked at this school __________ twelve years.", opts: ["a. since", "b. for", "c. ago", "d. yet"], a: 1, why: "twelve years مدة معدودة فتأخذ for." },
+      { q: "19. The volunteers cleaned the beach yesterday, __________?", opts: ["a. did they", "b. weren't they", "c. didn't they", "d. don't they"], a: 2, why: "الفعل cleaned ماضٍ مثبت، والذيل المنفي هو didn't they." },
+      { q: "20. My father warned me __________ up too late on school nights.", opts: ["a. don't stay", "b. to not stay", "c. not staying", "d. not to stay"], a: 3, why: "النهي المنقول يأخذ (not to + المصدر)." }
+    ],
+    gDo: [
+      { q: "21. A whale is (large) than a dolphin. (Correct the adjective)", ans: "larger", kw: [["larger"]] },
+      { q: "22. She is the girl. Her project won the science prize. (Join using: whose)", ans: "She is the girl whose project won the science prize.", kw: [["girl", "whose", "project"]] }
+    ],
+    wPrompt: "\"Climate change has affected our planet, but mindful actions can protect the Earth.\" Plan and write a report of two paragraphs (not less than 8 sentences) explaining how climate change has affected the environment and how we can protect the Earth.",
+    wGuides: ["global", "temperatures", "melt", "floods", "droughts", "plant trees", "solar energy", "recycle"],
+    p1H: "Paragraph 1: Impacts of climate change on Earth", p2H: "Paragraph 2: Practical solutions to protect the environment",
+    wModel: {
+      p1_t: "Climate change has caused serious warning signs across our planet.",
+      p1_d: "Burning fuels makes global temperatures rise, melting polar ice and causing coastal floods and severe droughts.",
+      p1_c: "These changes disturb nature and threaten living creatures.",
+      p2_t: "Fortunately, communities can take mindful actions to protect the Earth.",
+      p2_d: "We should save water and electricity, use clean solar energy, recycle rubbish, and plant native trees.",
+      p2_c: "In conclusion, working together keeps our planet safe and green.",
+      full: "Climate change has caused serious warning signs across our planet. Burning coal, oil, and gas traps heat and makes global temperatures rise. Consequently, polar ice melts faster, causing coastal floods, while long droughts dry up soil and reduce food crops. These unpredictable changes threaten wildlife and humans.\n\nFortunately, communities can take mindful actions to protect the Earth. First, we should save water and turn off unused lights at home. In addition, using clean solar energy, recycling waste, and planting native trees reduce air pollution. In conclusion, every responsible action helps heal our planet."
+    }
+  },
+  {
+    id: "ex3", num: 3, level: "شامل • متوسط", badge: "نموذج 3 • حولي", title: "Hawalli Educational Area — Grade 7B Term 2 Mock Exam",
+    vMcq: [
+      { q: "1. Children __________ how adults behave and learn values from relatives.", opts: ["a. observe", "b. melt", "c. upgrade", "d. dry up"], a: 0, why: "الأطفال يلاحظون (observe) سلوك الكبار." },
+      { q: "2. During sleep, the body __________ itself and restores energy.", opts: ["a. disturbs", "b. repairs", "c. ignores", "d. pollutes"], a: 1, why: "أثناء النوم يُصلح الجسم نفسه (repairs)." },
+      { q: "3. Bees have become __________ in hot areas where flowers are fewer.", opts: ["a. virtual", "b. interactive", "c. endangered", "d. underground"], a: 2, why: "النحل أصبح مهدداً بالانقراض (endangered)." },
+      { q: "4. Future students may learn from 3D __________ teachers at home.", opts: ["a. drought", "b. hologram", "c. crop", "d. hardship"], a: 1, why: "معلمو الهولوغرام ثلاثيو الأبعاد (hologram)." }
+    ],
+    vBank: ["concentration", "zone", "defend", "practical", "calm"],
+    vFill: [
+      { q: "5. Eating a healthy breakfast improves __________ in morning lessons.", ans: "concentration" },
+      { q: "6. Scientists created a safe __________ where polar bears can live securely.", ans: "zone" },
+      { q: "7. Noble people refuse injustice and __________ the weak fairly.", ans: "defend" },
+      { q: "8. Smart inventions offer intelligent and __________ solutions for homes.", ans: "practical" }
+    ],
+    pTitle: "The Kindness Ambassadors Club",
+    passage: "At Al-Noor Intermediate School, Counselor Dalal noticed that some new Grade Seven students felt shy during break time. She invited students to form the 'Kindness Ambassadors Club' to practise positive individual and social qualities.\n\nEvery morning, club members welcome students warmly at the gate and guide new classmates to their labs. During group work, they share pens and listen politely so nobody feels left out. When two boys argued on the football pitch last week, Ambassador Fahad stayed calm and helped them forgive each other.\n\nWithin two months, classrooms became more cooperative and welcoming. Everyone learned that noble qualities shine through kind daily actions.",
+    rcMcq: [
+      { q: "9. The best title for this passage is:", opts: ["a. Building a Welcoming School Through Kindness", "b. Space Farming", "c. Rules of Swimming", "d. Polar Ice"], a: 0, why: "القطعة تدور حول نادي سفراء اللطف لجعل المدرسة مرحبة." },
+      { q: "10. The word 'welcoming' in paragraph 3 means:", opts: ["a. harsh and cold", "b. friendly to visitors and newcomers", "c. expensive", "d. polluted"], a: 1, why: "welcoming تعني ودود ومرحب بالجدد." },
+      { q: "11. The pronoun 'them' in paragraph 2 ('helped them forgive') refers to:", opts: ["a. pens", "b. labs", "c. the two boys who argued", "d. teachers"], a: 2, why: "الضمير يعود على الولدين اللذين تشاجرا." },
+      { q: "12. How did Fahad help solve the argument?", opts: ["a. Shouted loudly.", "b. Ignored them.", "c. Stayed calm and helped them forgive each other.", "d. Stopped football."], a: 2, why: "بقي فهد هادئاً وساعدهما على التسامح." },
+      { q: "13. Which statement is TRUE?", opts: ["a. Club members share pens and listen politely.", "b. New students were ignored.", "c. Classrooms became noisier.", "d. Kindness is useless."], a: 0, why: "أعضاء النادي يشاركون الأقلام ويستمعون بأدب." },
+      { q: "14. The moral lesson of the passage is:", opts: ["a. Good qualities build trust and harmony in a community.", "b. Only teachers should be kind.", "c. Sports cause anger.", "d. Studying alone is better."], a: 0, why: "القيم النبيلة تبني الثقة والانسجام في المجتمع." }
+    ],
+    rcOpen: [
+      { q: "15. Why did Counselor Dalal start the Kindness Ambassadors Club?", ans: "Because some new students felt shy during break time and she wanted a welcoming school.", kw: [["shy"], ["welcoming"]] },
+      { q: "16. What do club members do during group work?", ans: "They share pens and listen politely so nobody feels left out.", kw: [["share", "pens"], ["listen", "politely"]] }
+    ],
+    gMcq: [
+      { q: "17. Hamad __________ used to drinking coffee at night.", opts: ["a. doesn't", "b. isn't", "c. don't", "d. hasn't"], a: 1, why: "نفي (be + used to + V-ing) يكون بـ isn't." },
+      { q: "18. I remember the sunny morning __________ we planted trees at school.", opts: ["a. who", "b. whose", "c. when", "d. which"], a: 2, why: "morning يدل على زمان فيأخذ when." },
+      { q: "19. Prophet Yusuf was patient during hardship, __________?", opts: ["a. wasn't he", "b. didn't he", "c. was he", "d. did he"], a: 0, why: "was مثبتة فيكون ذيلها المنفي wasn't he." },
+      { q: "20. We __________ forget our Kuwaiti traditions in the future.", opts: ["a. aren't", "b. don't", "c. won't", "d. haven't"], a: 2, why: "نفي المستقبل البسيط يكون بـ won't." }
+    ],
+    gDo: [
+      { q: "21. I (not see) my cousin since last month. (Correct in Present Perfect)", ans: "I haven't (have not) seen my cousin since last month.", kw: [["haven't", "seen"], ["have not", "seen"]] },
+      { q: "22. \"Please close the door quietly,\" asked my brother. (Report: My brother asked me...)", ans: "My brother asked me to close the door quietly.", kw: [["to close"]] }
+    ],
+    wPrompt: "\"Good qualities can be seen in people's actions and how they treat others.\" Plan and write a report of two paragraphs (not less than 8 sentences) describing qualities that make people special and how they appear in everyday life.",
+    wGuides: ["self-discipline", "honesty", "kindness", "cooperation", "listen", "forgive", "trust", "welcoming"],
+    p1H: "Paragraph 1: Qualities that make people special", p2H: "Paragraph 2: How qualities appear in everyday actions",
+    wModel: {
+      p1_t: "Positive personal and social qualities shape our character and make people special.",
+      p1_d: "Self-discipline, honesty, patience, kindness, and forgiveness help us act wisely and earn trust.",
+      p1_c: "These noble values guide us to become responsible citizens.",
+      p2_t: "Admirable qualities are clearly reflected in people's daily actions.",
+      p2_d: "Cooperative students listen politely and help classmates, while kind neighbours assist elders and forgive mistakes.",
+      p2_c: "In conclusion, practising good qualities builds a safe and welcoming community.",
+      full: "Positive personal and social qualities shape our character and make people truly special. Individual qualities like self-discipline and patience help us finish tasks on time and stay calm. In addition, honesty and forgiveness build strong trust among friends and relatives.\n\nThese admirable qualities are clearly reflected in everyday actions. At school, cooperative students listen politely, share materials, and support shy classmates. In neighbourhoods, helpful people assist elders and solve problems peacefully. In conclusion, practising noble qualities daily builds a safe and welcoming society."
+    }
+  },
+  {
+    id: "ex4", num: 4, level: "شامل • متقدم", badge: "نموذج 4 • الفروانية", title: "Al-Farwaniyah Area — Grade 7B Term 2 Mock Exam",
+    vMcq: [
+      { q: "1. Medical __________ have made hospital operations safer and faster.", opts: ["a. innovations", "b. droughts", "c. hardships", "d. failures"], a: 0, why: "الابتكارات الطبية (innovations) جعلت العمليات أكثر أماناً." },
+      { q: "2. Individual sports like swimming require effort and great __________.", opts: ["a. flood", "b. courage", "c. crack", "d. injustice"], a: 1, why: "السباحة تتطلب جهداً وشجاعة (courage)." },
+      { q: "3. Planting __________ flowers helps honeybees find nectar in hot weather.", opts: ["a. virtual", "b. jealous", "c. native", "d. unfair"], a: 2, why: "الزهور المحلية (native) تناسب المناخ المحلي." },
+      { q: "4. Families can ask a voice digital __________ to check weather news.", opts: ["a. assistant", "b. habitat", "c. relative", "d. opponent"], a: 0, why: "المساعد الرقمي الصوتي (digital assistant)." }
+    ],
+    vBank: ["victory", "harsh", "treat", "digitally", "skilfully"],
+    vFill: [
+      { q: "5. Shaking hands shows that respect matters more than __________.", ans: "victory" },
+      { q: "6. Camels store fat to survive in __________ desert conditions.", ans: "harsh" },
+      { q: "7. Kind role models __________ everyone politely and fairly.", ans: "treat" },
+      { q: "8. Smart health mirrors deliver heart-rate and sleep data __________.", ans: "digitally" }
+    ],
+    pTitle: "Smart Innovation in Healthcare",
+    passage: "Smart technology is improving healthcare today and opening exciting possibilities for tomorrow. In modern hospitals, doctors use intelligent machines to check patients accurately and perform safe operations. Tablets allow doctors to read test results instantly.\n\nAt home, elderly patients wear smartwatches that track heart rate, sleep, and daily movement automatically. If heart rate changes suddenly, the system sends an alert remotely to the hospital.\n\nIn the future, medical drones will fly over city traffic to deliver urgent medicine in minutes. Still, doctors remind everyone that technology works best alongside human kindness, healthy food, and regular exercise.",
+    rcMcq: [
+      { q: "9. The main idea of the passage is:", opts: ["a. Old printing presses", "b. How smart technology supports healthcare now and in the future", "c. Rules of swimming", "d. Desert foxes"], a: 1, why: "القطعة تتحدث عن دور التكنولوجيا الذكية في الرعاية الصحية حاضراً ومستقبلاً." },
+      { q: "10. The word 'instantly' in paragraph 1 means:", opts: ["a. immediately", "b. very slowly", "c. wrongly", "d. rarely"], a: 0, why: "instantly تعني فوراً (immediately)." },
+      { q: "11. The word 'that' in paragraph 2 ('smartwatches that track') refers to:", opts: ["a. hospitals", "b. smartwatches", "c. traffic cars", "d. paper files"], a: 1, why: "تعود على الساعات الذكية (smartwatches)." },
+      { q: "12. How will medical drones save time in the future?", opts: ["a. By flying over traffic to deliver urgent medicine in minutes.", "b. By replacing healthy food.", "c. By causing traffic jams.", "d. By printing books."], a: 0, why: "تحلق فوق الازدحام لتوصيل الدواء العاجل خلال دقائق." },
+      { q: "13. Which statement is TRUE?", opts: ["a. Smartwatches can alert hospitals remotely.", "b. Doctors say kindness is not needed.", "c. Tablets take days to show results.", "d. Exercise is unimportant."], a: 0, why: "الساعات الذكية ترسل تنبيهاً عن بُعد للمستشفى." },
+      { q: "14. How does the writer view medical technology?", opts: ["a. Fearful", "b. Positive and balanced", "c. Jealous", "d. Angry"], a: 1, why: "نظرة إيجابية ومتوازنة تجمع بين التكنولوجيا والإنسانية." }
+    ],
+    rcOpen: [
+      { q: "15. What three things do wearable smartwatches track automatically?", ans: "They track heart rate, sleep, and daily movement.", kw: [["heart", "sleep"], ["movement"]] },
+      { q: "16. When does medical technology work best according to doctors?", ans: "When combined with human kindness, healthy food, and regular exercise.", kw: [["kindness"], ["food", "exercise"]] }
+    ],
+    gMcq: [
+      { q: "17. In volleyball, the ball flew __________ the high net.", opts: ["a. into", "b. through", "c. over", "d. around"], a: 2, why: "الكرة تطير من فوق الشبكة (over)." },
+      { q: "18. Electric buses are __________ for city air than diesel buses.", opts: ["a. clean", "b. cleaner", "c. cleanest", "d. more cleaner"], a: 1, why: "وجود than يعني مقارنة، وصفة clean قصيرة فتصبح cleaner." },
+      { q: "19. Ibn al-Haytham was the scholar __________ work inspired modern cameras.", opts: ["a. which", "b. where", "c. when", "d. whose"], a: 3, why: "كلمة work مملوكة للعالم فنستخدم whose." },
+      { q: "20. Haya __________ late for her virtual lesson tomorrow.", opts: ["a. won't be", "b. won't", "c. isn't will", "d. doesn't"], a: 0, why: "الصفة late تحتاج الفعل be بعد won't." }
+    ],
+    gDo: [
+      { q: "21. They didn't waste time in the lab, __________? (Add a question tag)", ans: "did they?", kw: [["did", "they"]] },
+      { q: "22. Farmers will grow plants on Mars one day. (Form a Yes/No question)", ans: "Will farmers grow plants on Mars one day?", kw: [["will", "farmers", "grow"]] }
+    ],
+    wPrompt: "\"Technology is part of our daily lives today and will shape tomorrow's world.\" Plan and write a report of two paragraphs (not less than 8 sentences) comparing technology in your daily life nowadays and how you imagine it in the future.",
+    wGuides: ["nowadays", "interactive", "smart homes", "remotely", "artificial intelligence", "drones", "hologram", "wisely"],
+    p1H: "Paragraph 1: Technology in my daily life nowadays", p2H: "Paragraph 2: Technology in the future world",
+    wModel: {
+      p1_t: "Nowadays, smart technology makes everyday tasks faster and more organised.",
+      p1_d: "We use interactive boards and tablets at school, while smart homes adjust AC automatically and cameras work remotely.",
+      p1_c: "As a result, modern inventions save time and support learning.",
+      p2_t: "In the future, artificial intelligence will transform cities in impressive ways.",
+      p2_d: "Flying buses and underground trains will speed up travel, drones will deliver packages, and hologram teachers will teach virtually.",
+      p2_c: "However, we will always need to use technology wisely and stay active.",
+      full: "Nowadays, smart technology is an essential part of my daily life at school and at home. In classrooms, interactive boards and tablets help us explore lessons visually. At home, air conditioners adjust temperatures automatically, and parents check cameras remotely. As a result, modern systems save effort.\n\nIn the future, artificial intelligence will introduce amazing possibilities. People will ride flying buses or hyper-speed underground trains, and delivery drones will carry orders instantly. Students will also interact with 3D hologram teachers in virtual classrooms. However, we won't forget to use technology wisely."
+    }
+  },
+  {
+    id: "ex5", num: 5, level: "مركّز • Units 5–6", badge: "نموذج 5 • الوحدات 5–6", title: "Focused Mock Exam — Units 5 & 6 (Wellness & Climate)",
+    vMcq: [
+      { q: "1. Drinking enough water helps the body __________ correctly all day.", opts: ["a. function", "b. disturb", "c. pollute", "d. fail"], a: 0, why: "الماء يساعد الجسم على العمل (function) بشكل صحيح." },
+      { q: "2. Football and volleyball are __________ team sports requiring quick decisions.", opts: ["a. unfair", "b. dynamic", "c. polluted", "d. coastal"], a: 1, why: "الرياضات الجماعية السريعة تُوصف بأنها dynamic." },
+      { q: "3. Long dry periods with little or no rain are called __________.", opts: ["a. floods", "b. droughts", "c. victories", "d. teammates"], a: 1, why: "فترات الجفاف الطويلة تُسمى droughts." },
+      { q: "4. Melting Arctic ice forces penguins to travel __________ to find fish.", opts: ["a. further", "b. wrongly", "c. unfairly", "d. completely"], a: 0, why: "تسافر البطاريق لمسافات أبعد (further)." }
+    ],
+    vBank: ["habitat", "tiredness", "chemical", "lay", "main"],
+    vFill: [
+      { q: "5. Balanced food is the body's __________ source of energy.", ans: "main" },
+      { q: "6. Limiting junk food and sugar prevents __________ in afternoon classes.", ans: "tiredness" },
+      { q: "7. Cutting down forests destroys the natural __________ of wild animals.", ans: "habitat" },
+      { q: "8. Using fewer __________ sprays on farms helps honeybee populations recover.", ans: "chemical" }
+    ],
+    pTitle: "Protecting Honeybees & School Gardens",
+    passage: "Honeybees are tiny creatures, yet they carry pollen that helps fruits, vegetables, and crops grow. Without bees, healthy food would become scarce and expensive.\n\nIn recent years, bee populations have dropped severely because hotter summers dry up wildflowers early and chemical sprays harm bee colonies.\n\nTo help both nature and student wellness, Grade Seven students in Salmiya planted a shaded school garden with native flowers and fruit trees without any chemicals. Every break, students walk around the garden track, drink water, and observe bees safely. The garden cooled the courtyard and taught everyone that caring for nature also cares for our own health.",
+    rcMcq: [
+      { q: "9. The best title for this passage is:", opts: ["a. A Green School Garden Helping Bees and Students", "b. Flying Buses", "c. Video Games", "d. Polar Snow"], a: 0, why: "القطعة تتحدث عن حديقة مدرسية تفيد النحل والطلاب." },
+      { q: "10. 'severely' in paragraph 2 means:", opts: ["a. slightly", "b. very seriously and badly", "c. calmly", "d. happily"], a: 1, why: "severely تعني بشدة وبشكل خطير." },
+      { q: "11. 'they' in paragraph 1 ('they carry pollen') refers to:", opts: ["a. students", "b. honeybees", "c. trees", "d. markets"], a: 1, why: "تعود على نحل العسل (honeybees)." },
+      { q: "12. Why did bee populations drop?", opts: ["a. Too many native flowers", "b. Hotter summers and chemical sprays", "c. Clean water", "d. Shaded gardens"], a: 1, why: "بسبب الصيف الحار والمبيدات الكيميائية." },
+      { q: "13. What do students do during break in the garden?", opts: ["a. Spray chemicals", "b. Walk around the track, drink water, and observe bees", "c. Drink fizzy drinks", "d. Cut trees"], a: 1, why: "يمشون حول المسار ويشربون الماء ويراقبون النحل." },
+      { q: "14. The main message of the passage is:", opts: ["a. Protecting nature and healthy habits work together.", "b. Bees are dangerous.", "c. Gardens waste space.", "d. Chemical sprays are healthy."], a: 0, why: "العناية بالطبيعة والعادات الصحية متكاملتان." }
+    ],
+    rcOpen: [
+      { q: "15. Why are honeybees essential for human nutrition?", ans: "They carry pollen that helps fruits, vegetables, and crops grow.", kw: [["pollen"], ["fruits", "crops"]] },
+      { q: "16. How did the shaded garden help the school courtyard?", ans: "It cooled the courtyard and gave students a healthy place to walk.", kw: [["cooled"], ["walk"]] }
+    ],
+    gMcq: [
+      { q: "17. Huda is used to __________ fresh fruit for breakfast.", opts: ["a. eat", "b. eats", "c. eating", "d. ate"], a: 2, why: "بعد is used to نستخدم الفعل + ing." },
+      { q: "18. The swimmer dived __________ the cool pool.", opts: ["a. into", "b. around", "c. across", "d. over"], a: 0, why: "الدخول إلى المسبح يأخذ into." },
+      { q: "19. July is __________ month of the year in Kuwait.", opts: ["a. hot", "b. hotter", "c. the hottest", "d. most hot"], a: 2, why: "تفضيل أعلى على مستوى العام كله: the hottest." },
+      { q: "20. Farmers have planted native trees __________ five years.", opts: ["a. since", "b. for", "c. ago", "d. yet"], a: 1, why: "five years مدة معدودة فتأخذ for." }
+    ],
+    gDo: [
+      { q: "21. Hamad is used to staying up late. (Make negative)", ans: "Hamad is not (isn't) used to staying up late.", kw: [["is not", "used to"], ["isn't", "used to"]] },
+      { q: "22. Solar energy is (clean) than coal. (Correct the adjective)", ans: "cleaner", kw: [["cleaner"]] }
+    ],
+    wPrompt: "\"Healthy people need a healthy planet.\" Plan and write a two-paragraph report (8+ sentences) discussing how animals adapt to climate change and how communities can protect nature and stay healthy.",
+    wGuides: ["adapt", "camels", "polar bears", "polluted", "plant trees", "solar energy", "walk", "balance"],
+    p1H: "Paragraph 1: How animals adapt to climate challenges", p2H: "Paragraph 2: Protecting nature and living healthily",
+    wModel: {
+      p1_t: "Wild animals adapt in remarkable ways to survive climate change.",
+      p1_d: "Camels store fat in harsh deserts, bees fly early for nectar, and polar bears swim further as ice melts.",
+      p1_c: "Still, pollution and habitat loss threaten many species.",
+      p2_t: "Communities can protect nature while keeping their bodies active and healthy.",
+      p2_d: "People can plant native trees, clean beaches, use solar energy, and walk outdoors instead of driving short distances.",
+      p2_c: "In conclusion, caring for Earth supports lifelong wellness for all creatures.",
+      full: "Wild animals around the world adapt in remarkable ways to survive climate change. In harsh deserts, camels store fat in their humps, while honeybees fly early in the morning. At the poles, polar bears swim longer distances as ice melts.\n\nCommunities can protect nature and stay healthy at the same time. Families and schools can plant native trees to cool the air, clean polluted beaches, and use clean solar energy. Walking or cycling outdoors also reduces pollution and strengthens our muscles. In conclusion, protecting Earth keeps everyone healthy in balance."
+    }
+  },
+  {
+    id: "ex6", num: 6, level: "نهائي • متقدم", badge: "نموذج 6 • الوحدات 7–8", title: "Focused & Final Mock Exam — Units 7 & 8 (Qualities & Future Tech)",
+    vMcq: [
+      { q: "1. Refusing to cheat in exams shows noble __________.", opts: ["a. jealousy", "b. honesty", "c. injustice", "d. crack"], a: 1, why: "رفض الغش يدل على الصدق والأمانة (honesty)." },
+      { q: "2. Scientists believe __________ intelligence will help smart cities save energy.", opts: ["a. artificial", "b. coastal", "c. jealous", "d. harsh"], a: 0, why: "الذكاء الاصطناعي يُسمى artificial intelligence." },
+      { q: "3. Hyper-speed __________ trains will carry passengers beneath cities in minutes.", opts: ["a. underground", "b. unfair", "c. polluted", "d. sudden"], a: 0, why: "تحت المدن تعني underground." },
+      { q: "4. Carrying heavy bags for an elderly neighbour shows true __________.", opts: ["a. helpfulness", "b. drought", "c. hologram", "d. failure"], a: 0, why: "مساعدة الجار المسن تعبر عن حب المساعدة (helpfulness)." }
+    ],
+    vBank: ["truthful", "drones", "ignore", "impressive", "possibilities"],
+    vFill: [
+      { q: "5. Good citizens never __________ someone calling for help.", ans: "ignore" },
+      { q: "6. Everyone trusts a __________ friend who always speaks honestly.", ans: "truthful" },
+      { q: "7. Delivery __________ will carry packages quickly above city traffic.", ans: "drones" },
+      { q: "8. Future science will open exciting new __________ for humanity.", ans: "possibilities" }
+    ],
+    pTitle: "A Day in Smart Kuwait City 2050",
+    passage: "Imagine waking up in Kuwait City in 2050! Yousef's smart health mirror checks his sleep and hydration digitally and reminds him to drink water. Outside, a clear weather-control dome cools the neighbourhood air while solar roofs generate clean electricity.\n\nAt 7:15 a.m., Yousef rides a hyper-speed underground train across the city in five minutes. In his virtual history class, a 3D hologram guide takes students through ancient Failaka Island and old Souq Al-Mubarakiya so they never forget their heritage.\n\nBefore dinner, Yousef's mother tells him to put his smart glasses away so the family can enjoy a warm conversation and prepare meals for a needy neighbour. Even in 2050, kindness, gratitude, and family values come first.",
+    rcMcq: [
+      { q: "9. The best title for this passage is:", opts: ["a. Technology and Noble Values in Kuwait 2050", "b. Old Steam Trains", "c. Snowstorms", "d. Broken Mirrors"], a: 0, why: "القطعة تجمع بين تكنولوجيا 2050 والقيم النبيلة." },
+      { q: "10. 'generate' in paragraph 1 means:", opts: ["a. waste", "b. produce or create", "c. hide", "d. break"], a: 1, why: "generate تعني يولّد أو ينتج (produce or create)." },
+      { q: "11. 'they' in paragraph 2 ('so they never forget') refers to:", opts: ["a. trains", "b. roofs", "c. students", "d. domes"], a: 2, why: "تعود على الطلاب (students)." },
+      { q: "12. How long does Yousef's underground train journey take?", opts: ["a. Two hours", "b. Five minutes", "c. Forty minutes", "d. Half a day"], a: 1, why: "ذُكر أنها تستغرق خمس دقائق (five minutes)." },
+      { q: "13. Why did Yousef's mother tell him to put his smart glasses away?", opts: ["a. They broke.", "b. To enjoy a warm family conversation and help a neighbour.", "c. To watch games.", "d. To sleep early."], a: 1, why: "للاستمتاع بحديث عائلي دافئ ومساعدة الجار." },
+      { q: "14. What wise message ends the passage?", opts: ["a. Technology serves us best when kindness and family values come first.", "b. Robots replace families.", "c. Heritage disappears.", "d. Schools close."], a: 0, why: "القيم الأسرية واللطف تأتي دائماً أولاً." }
+    ],
+    rcOpen: [
+      { q: "15. How does the smart health mirror help Yousef?", ans: "It checks his sleep and hydration digitally and reminds him to drink water.", kw: [["sleep"], ["water", "hydration"]] },
+      { q: "16. Which historical places do students visit virtually in history class?", ans: "Ancient Failaka Island and old Souq Al-Mubarakiya.", kw: [["failaka"], ["mubarakiya"]] }
+    ],
+    gMcq: [
+      { q: "17. Grandfather Jassim is a wise elder __________ advice guides everyone.", opts: ["a. who", "b. which", "c. whose", "d. where"], a: 2, why: "كلمة advice اسم مملوك للجد فنستخدم whose." },
+      { q: "18. Yousef helped his neighbour yesterday, __________?", opts: ["a. did he", "b. wasn't he", "c. didn't he", "d. doesn't he"], a: 2, why: "helped فعل ماضٍ مثبت، والذيل المنفي didn't he." },
+      { q: "19. Yousef's mother told him __________ his smart glasses away.", opts: ["a. put", "b. putting", "c. to put", "d. puts"], a: 2, why: "الأمر المنقول المثبت يأخذ to + المصدر." },
+      { q: "20. __________ students learn from hologram teachers in 2050?", opts: ["a. Do", "b. Are", "c. Have", "d. Will"], a: 3, why: "عام 2050 في المستقبل فنسأل بـ Will." }
+    ],
+    gDo: [
+      { q: "21. \"Don't click unknown links,\" said the teacher. (Report: The teacher warned us...)", ans: "The teacher warned us not to click unknown links.", kw: [["not to click"]] },
+      { q: "22. Robots will replace human kindness in the future. (Make negative)", ans: "Robots won't (will not) replace human kindness in the future.", kw: [["won't", "replace"], ["will not", "replace"]] }
+    ],
+    wPrompt: "\"Future technology will transform our world, but good human qualities will always matter most.\" Plan and write a two-paragraph report (8+ sentences) predicting future inventions in 2050 and explaining the good qualities we must keep.",
+    wGuides: ["future", "domes", "underground trains", "hologram", "drones", "honesty", "cooperation", "wisely"],
+    p1H: "Paragraph 1: Impressive inventions in 2050", p2H: "Paragraph 2: Keeping noble qualities and wise balance",
+    wModel: {
+      p1_t: "In 2050, advanced technology and artificial intelligence will make cities smarter and cleaner.",
+      p1_d: "Weather-control domes will cool the air, underground trains and drones will speed up transport, and hologram teachers will lead virtual lessons.",
+      p1_c: "These innovations will save energy and time.",
+      p2_t: "Even in a high-tech future, noble human qualities will remain essential.",
+      p2_d: "People will still practise honesty, patience, kindness, and cooperation with neighbours while balancing screen time wisely.",
+      p2_c: "In conclusion, combining smart innovation with good values builds a bright tomorrow.",
+      full: "In 2050, advanced technology and artificial intelligence will transform daily life in impressive ways. Weather-control domes will keep desert cities cool, and hyper-speed underground trains will carry passengers in minutes. Delivery drones will bring packages instantly, while 3D hologram teachers explain lessons in virtual classrooms.\n\nEven with these inventions, noble human qualities will always come first. Responsible citizens will practise honesty, self-discipline, kindness, and cooperation in their communities. Families will also use technology wisely and put screens away to share warm conversations. In conclusion, good values and wise innovation create a happy future."
+    }
+  }
+];
+
+/* ============================================================================
+   4. GLOSSARY & IRREGULAR VERBS
+   ============================================================================ */
+const GLOSSARY = [
+  { w: "achieve", ipa: "/əˈtʃiːv/", pos: "v", u: 5, def: "succeed in reaching a goal", ar: "يحقق / ينجز" },
+  { w: "adapt", ipa: "/əˈdæpt/", pos: "v", u: 6, def: "change behaviour to survive in a new situation", ar: "يتكيف / يتأقلم" },
+  { w: "adjust", ipa: "/əˈdʒʌst/", pos: "v", u: 8, def: "change slightly to make suitable", ar: "يضبط / يعدّل" },
+  { w: "artificial intelligence", ipa: "/ˌɑːtɪˈfɪʃl/", pos: "n", u: 8, def: "computer systems copying intelligent human behaviour", ar: "الذكاء الاصطناعي" },
+  { w: "automatically", ipa: "/ˌɔːtəˈmætɪkli/", pos: "adv", u: 8, def: "happening by itself without human control", ar: "تلقائياً" },
+  { w: "balance", ipa: "/ˈbæləns/", pos: "n", u: 5, def: "different things existing in right amounts", ar: "توازن" },
+  { w: "coastal", ipa: "/ˈkəʊstl/", pos: "adj", u: 6, def: "near the sea or coast", ar: "ساحلي" },
+  { w: "concentration", ipa: "/ˌkɒnsnˈtreɪʃn/", pos: "n", u: 5, def: "ability to focus attention on one thing", ar: "تركيز" },
+  { w: "cooperation", ipa: "/kəʊˌɒpəˈreɪʃn/", pos: "n", u: 7, def: "working together towards a shared goal", ar: "تعاون" },
+  { w: "cope", ipa: "/kəʊp/", pos: "v", u: 6, def: "deal successfully with difficulty", ar: "يتحمل / يتأقلم" },
+  { w: "courage", ipa: "/ˈkʌrɪdʒ/", pos: "n", u: 5, def: "bravery when facing difficulty", ar: "شجاعة" },
+  { w: "defend", ipa: "/dɪˈfend/", pos: "v", u: 7, def: "protect someone from harm or injustice", ar: "يدافع عن" },
+  { w: "dome", ipa: "/dəʊm/", pos: "n", u: 8, def: "a large curved round roof covering an area", ar: "قبة" },
+  { w: "drone", ipa: "/drəʊn/", pos: "n", u: 8, def: "small remotely controlled flying machine", ar: "طائرة مسيّرة (درون)" },
+  { w: "drought", ipa: "/draʊt/", pos: "n", u: 6, def: "long period with little or no rain", ar: "جفاف" },
+  { w: "flood", ipa: "/flʌd/", pos: "n", u: 6, def: "water covering an area normally dry", ar: "فيضان" },
+  { w: "forgiveness", ipa: "/fəˈɡɪvnəs/", pos: "n", u: 7, def: "willingness to forgive others", ar: "تسامح / عفو" },
+  { w: "habitat", ipa: "/ˈhæbɪtæt/", pos: "n", u: 6, def: "natural home of an animal or plant", ar: "موطن طبيعي" },
+  { w: "hologram", ipa: "/ˈhɒləɡræm/", pos: "n", u: 8, def: "3D image created by light beams", ar: "هولوغرام ثلاثي الأبعاد" },
+  { w: "innovation", ipa: "/ˌɪnəˈveɪʃn/", pos: "n", u: 8, def: "new ideas, methods, or inventions", ar: "ابتكار" },
+  { w: "mercy", ipa: "/ˈmɜːsi/", pos: "n", u: 7, def: "kind and forgiving attitude", ar: "رحمة" },
+  { w: "nutrient", ipa: "/ˈnjuːtriənt/", pos: "n", u: 5, def: "substance in food helping growth", ar: "عنصر غذائي" },
+  { w: "polluted", ipa: "/pəˈluːtɪd/", pos: "adj", u: 6, def: "containing harmful substances", ar: "ملوّث" },
+  { w: "remotely", ipa: "/rɪˈməʊtli/", pos: "adv", u: 8, def: "from a distance", ar: "عن بُعد" },
+  { w: "self-discipline", ipa: "/ˌself ˈdɪsəplɪn/", pos: "n", u: 7, def: "controlling behaviour and working hard", ar: "انضباط ذاتي" },
+  { w: "strategically", ipa: "/strəˈtiːdʒɪkli/", pos: "adv", u: 5, def: "in a carefully planned way", ar: "بشكل استراتيجي" },
+  { w: "unpredictable", ipa: "/ˌʌnprɪˈdɪktəbl/", pos: "adj", u: 6, def: "changing fast so it cannot be predicted", ar: "متقلب / غير متوقع" },
+  { w: "well-being", ipa: "/ˈwel biːɪŋ/", pos: "n", u: 5, def: "state of being healthy and happy", ar: "عافية / رفاه" }
+];
+
+const VERBS = [
+  ["be", "was / were", "been"], ["become", "became", "become"], ["begin", "began", "begun"],
+  ["break", "broke", "broken"], ["bring", "brought", "brought"], ["build", "built", "built"],
+  ["buy", "bought", "bought"], ["choose", "chose", "chosen"], ["come", "came", "come"],
+  ["do", "did", "done"], ["drink", "drank", "drunk"], ["drive", "drove", "driven"],
+  ["eat", "ate", "eaten"], ["fall", "fell", "fallen"], ["feel", "felt", "felt"],
+  ["find", "found", "found"], ["fly", "flew", "flown"], ["forget", "forgot", "forgotten"],
+  ["forgive", "forgave", "forgiven"], ["freeze", "froze", "frozen"], ["give", "gave", "given"],
+  ["go", "went", "gone"], ["grow", "grew", "grown"], ["know", "knew", "known"],
+  ["lay", "laid", "laid"], ["leave", "left", "left"], ["lose", "lost", "lost"],
+  ["make", "made", "made"], ["meet", "met", "met"], ["read", "read", "read"],
+  ["rise", "rose", "risen"], ["run", "ran", "run"], ["see", "saw", "seen"],
+  ["speak", "spoke", "spoken"], ["spend", "spent", "spent"], ["swim", "swam", "swum"],
+  ["take", "took", "taken"], ["teach", "taught", "taught"], ["tell", "told", "told"],
+  ["think", "thought", "thought"], ["wake", "woke", "woken"], ["wear", "wore", "worn"],
+  ["win", "won", "won"], ["write", "wrote", "written"]
+];
+
+/* ============================================================================
+   5. IN-MEMORY STATE + EXPORT/IMPORT JSON + SAFE FALLBACK
+   ============================================================================ */
+let S = {
+  tab: "units", uIdx: 0, lIdx: 0, gIdx: 0, exIdx: 0,
+  ar: true, dark: false, smartboard: false, fscale: 1, xp: 0,
+  mcq: {}, mcqWrong: {}, openTxt: {}, openSt: {}, fill: {}, write: {}, rubric: {}, rev: {},
+  fcIdx: 0, fcFlip: false, vPractice: false, gQuery: "", vQuery: "",
+  quickRev: false, timer: 7200, timerOn: false, ttsRate: 0.9, activeSent: -1,
+  teacherAudioUrl: null
+};
+let tHandle = null;
+
+function save() {
+  const el = document.getElementById("xpPill");
+  if (el) el.textContent = `⭐ ${S.xp} XP`;
+}
+
+function exportProgress() {
+  const data = { xp: S.xp, mcq: S.mcq, mcqWrong: S.mcqWrong, openTxt: S.openTxt, openSt: S.openSt, fill: S.fill, write: S.write, rubric: S.rubric };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "grade7b_progress.json";
+  a.click();
+  toast("تم تصدير ملف التقدم بنجاح (JSON)");
+}
+
+function importProgress(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const d = JSON.parse(e.target.result);
+      S.xp = d.xp || 0; S.mcq = d.mcq || {}; S.mcqWrong = d.mcqWrong || {};
+      S.openTxt = d.openTxt || {}; S.openSt = d.openSt || {}; S.fill = d.fill || {};
+      S.write = d.write || {}; S.rubric = d.rubric || {};
+      save(); render();
+      toast("تم استيراد التقدم بنجاح!");
+    } catch (err) { toast("ملف غير صالح", false); }
+  };
+  reader.readAsText(file);
+}
+
+function resetAll() {
+  S.xp = 0; S.mcq = {}; S.mcqWrong = {}; S.openTxt = {}; S.openSt = {};
+  S.fill = {}; S.write = {}; S.rubric = {}; S.rev = {};
+  save(); render();
+  toast("تم تصفير جميع الإجابات للبدء مع فصل جديد");
+}
+
+function esc(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function toast(msg, ok = true) {
+  const box = document.getElementById("toasts");
+  if (!box) return;
+  const d = document.createElement("div");
+  d.className = `pointer-events-auto px-4 py-2.5 rounded-2xl shadow-xl border text-white text-xs sm:text-sm font-bold flex items-center justify-between gap-2 ${ok ? "bg-emerald-600 border-emerald-400" : "bg-amber-600 border-amber-300"}`;
+  d.innerHTML = `<span>${esc(msg)}</span><button onclick="this.parentElement.remove()">&times;</button>`;
+  box.appendChild(d);
+  setTimeout(() => { if (d.parentElement) d.remove(); }, 2800);
+}
+
+/* ============================================================================
+   6. ENHANCED AUDIO & LISTENING ENGINE
+   ============================================================================ */
+function tts(txt, rate = S.ttsRate) {
+  if (!("speechSynthesis" in window)) { toast("المتصفح لا يدعم النطق الصوتي", false); return; }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(String(txt || "").replace(/➔/g, ". "));
+  u.lang = "en-GB"; u.rate = rate;
+  window.speechSynthesis.speak(u);
+}
+
+function playTrackSentences(sents, startIdx = 0) {
+  if (!("speechSynthesis" in window)) { toast("المتصفح لا يدعم النطق الصوتي", false); return; }
+  window.speechSynthesis.cancel();
+  let i = startIdx;
+  function next() {
+    if (i >= sents.length) { S.activeSent = -1; highlightSent(); return; }
+    S.activeSent = i; highlightSent();
+    const u = new SpeechSynthesisUtterance(sents[i]);
+    u.lang = "en-GB"; u.rate = S.ttsRate;
+    u.onend = () => { i++; next(); };
+    window.speechSynthesis.speak(u);
+  }
+  next();
+}
+
+function highlightSent() {
+  document.querySelectorAll("[data-sidx]").forEach(el => {
+    el.classList.toggle("sent-active", parseInt(el.dataset.sidx, 10) === S.activeSent);
+  });
+}
+
+function stopTts() {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  S.activeSent = -1; highlightSent();
+}
+
+function loadTeacherAudio(ev) {
+  const f = ev.target.files[0];
+  if (!f) return;
+  S.teacherAudioUrl = URL.createObjectURL(f);
+  toast("تم تحميل الملف الصوتي الحقيقي بنجاح!");
+  render();
+}
+
+function toggleSmartboard() {
+  S.smartboard = !S.smartboard;
+  document.body.classList.toggle("smartboard", S.smartboard);
+  const b = document.getElementById("sbBtn");
+  if (b) b.textContent = S.smartboard ? "🖥️ السبورة: مفعّل" : "🖥️ وضع السبورة";
+  toast(S.smartboard ? "تم تفعيل وضع السبورة الذكية (خط كبير وتباين عالٍ)" : "تم العودة للوضع القياسي");
+}
+
+function toggleAr() {
+  S.ar = !S.ar;
+  const b = document.getElementById("arBtn");
+  if (b) { b.textContent = S.ar ? "عربي: مفعّل" : "عربي: مخفي"; b.className = `px-2.5 py-1.5 rounded-xl text-white text-xs font-bold transition ${S.ar ? "bg-teal-600" : "bg-slate-600"}`; }
+  render();
+}
+
+function toggleTheme() {
+  S.dark = !S.dark;
+  document.documentElement.classList.toggle("dark", S.dark);
+  const b = document.getElementById("themeBtn");
+  if (b) b.textContent = S.dark ? "☀️" : "🌙";
+}
+
+function chgFont(d) {
+  S.fscale = Math.min(1.35, Math.max(0.86, S.fscale + d));
+  document.documentElement.style.setProperty("--fscale", S.fscale);
+}
+
+function togRev(k) { S.rev[k] = !S.rev[k]; render(); }
+function togMaster(keys) {
+  const allOn = keys.length > 0 && keys.every(k => !!S.rev[k]);
+  keys.forEach(k => { S.rev[k] = !allOn; });
+  render();
+}
+
+function revBtn(k, showTxt = "👁️ إظهار الإجابة", hideTxt = "🙈 إخفاء") {
+  const on = !!S.rev[k];
+  return `<button type="button" onclick="togRev('${k}')" class="no-print px-2.5 py-1 rounded-xl text-xs font-extrabold border transition shrink-0 ${
+    on ? "bg-amber-500 text-slate-950 border-amber-500" : "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40 hover:bg-amber-500 hover:text-slate-950"
+  }">${on ? hideTxt : showTxt}</button>`;
+}
+
+function fmtTime(s) {
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+  return `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(sec).padStart(2,"0")}`;
+}
+function togTimer() {
+  S.timerOn = !S.timerOn;
+  if (S.timerOn) {
+    tHandle = setInterval(() => {
+      if (S.timer > 0) {
+        S.timer--;
+        const el = document.getElementById("tDisp");
+        if (el) el.textContent = `⏱️ ${fmtTime(S.timer)}`;
+      } else { clearInterval(tHandle); S.timerOn = false; }
+    }, 1000);
+  } else clearInterval(tHandle);
+  render();
+}
+function rstTimer() { clearInterval(tHandle); S.timerOn = false; S.timer = 7200; render(); }
+
+/* ============================================================================
+   7. SMART QUESTION RENDERERS (WITH ERROR EXPLANATIONS & MULTI-FORM GRADING)
+   ============================================================================ */
+function mcqHtml(k, qObj, cat = "general") {
+  const pick = S.mcq[k];
+  const rk = `r_${k}`;
+  const on = !!S.rev[rk];
+  const isWrong = pick !== undefined && pick !== qObj.a;
+  return `
+    <div class="print-block bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 mb-3 shadow-sm">
+      <div class="flex items-start justify-between gap-2 mb-2.5">
+        <p class="font-bold text-sm sm:text-base">${esc(qObj.q)}</p>
+        ${revBtn(rk)}
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        ${qObj.opts.map((op, oi) => {
+          let c = "text-left px-3.5 py-2.5 rounded-xl border text-sm font-medium transition ";
+          if ((pick !== undefined || on) && oi === qObj.a) c += "bg-emerald-500/20 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-bold";
+          else if (pick !== undefined && oi === pick && pick !== qObj.a) c += "bg-rose-500/20 border-rose-500 text-rose-900 dark:text-rose-200";
+          else c += "bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-teal-500";
+          return `<button type="button" onclick="chooseMcq('${k}',${oi},${qObj.a},'${cat}')" class="${c}">${esc(op)}</button>`;
+        }).join("")}
+      </div>
+      ${(isWrong || on) && qObj.why ? `<div class="mt-2.5 px-3 py-2 rounded-xl ${isWrong ? "bg-rose-500/10 border-r-4 border-rose-500" : "bg-emerald-500/15 border-r-4 border-emerald-500"} text-xs sm:text-sm ar"><strong>${isWrong ? "💡 لماذا الإجابة خاطئة؟" : "✅ التفسير:"}</strong> ${esc(qObj.why)}</div>` : ""}
+    </div>`;
+}
+
+function chooseMcq(k, oi, ans, cat) {
+  const first = S.mcq[k] === undefined;
+  S.mcq[k] = oi;
+  if (oi === ans) {
+    delete S.mcqWrong[k];
+    if (first) { S.xp += 10; toast("إجابة صحيحة! +10 XP"); }
+  } else {
+    S.mcqWrong[k] = cat;
+    toast("إجابة غير صحيحة — راجع التفسير بالأسفل", false);
+  }
+  save(); render();
+}
+
+function normText(str) {
+  return String(str || "").toLowerCase()
+    .replace(/['’]/g, "'")
+    .replace(/\bisn't\b/g, "is not").replace(/\baren't\b/g, "are not")
+    .replace(/\bhaven't\b/g, "have not").replace(/\bhasn't\b/g, "has not")
+    .replace(/\bwon't\b/g, "will not").replace(/\bdidn't\b/g, "did not")
+    .replace(/[.,?!]/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function openHtml(k, obj) {
+  const val = S.openTxt[k] || "";
+  const st = S.openSt[k];
+  const rk = `r_${k}`;
+  const on = !!S.rev[rk];
+  return `
+    <div class="print-block bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 mb-3 shadow-sm">
+      <div class="flex items-start justify-between gap-2 mb-2">
+        <p class="font-bold text-sm sm:text-base">${esc(obj.q)}</p>
+        ${revBtn(rk)}
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input type="text" id="in_${k}" value="${esc(val)}" oninput="S.openTxt['${k}']=this.value;" placeholder="Type your answer..."
+          class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:border-teal-500" />
+        <button type="button" onclick='chkOpen("${k}", ${JSON.stringify(obj.kw)}, ${JSON.stringify(obj.ans)})' class="no-print px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-bold shrink-0">تحقق ✓</button>
+      </div>
+      ${st === "ok" ? `<p class="mt-2 text-xs font-bold text-emerald-600 dark:text-emerald-400">✅ إجابة صحيحة ومقبولة! (+15 XP)</p>` : ""}
+      ${st === "no" ? `<p class="mt-2 text-xs font-bold text-rose-600 dark:text-rose-400 ar">⚠️ راجع الصياغة أو اضغط (👁️ إظهار الإجابة) للمقارنة.</p>` : ""}
+      ${on ? `<div class="mt-2.5 px-3 py-2 rounded-xl bg-emerald-500/15 border-l-4 border-emerald-500 text-xs sm:text-sm font-bold flex flex-wrap items-center justify-between gap-2"><span>✅ <strong>الحل النموذجي:</strong> ${esc(obj.ans)}</span><button type="button" onclick='fillOpen("${k}",${JSON.stringify(obj.ans)})' class="no-print px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border text-xs">📋 إدراج</button></div>` : ""}
+    </div>`;
+}
+
+function chkOpen(k, kwGroups, modelAns) {
+  const el = document.getElementById(`in_${k}`);
+  const raw = (el ? el.value : S.openTxt[k] || "").trim();
+  S.openTxt[k] = raw;
+  const nv = normText(raw);
+  const exact = nv === normText(modelAns);
+  const groupMatch = (kwGroups || []).some(grp => {
+    const arr = Array.isArray(grp) ? grp : [grp];
+    return arr.every(w => nv.includes(normText(w)));
+  });
+  const ok = nv.length >= 2 && (exact || groupMatch);
+  if (ok && S.openSt[k] !== "ok") { S.xp += 15; toast("أحسنت! +15 XP"); }
+  S.openSt[k] = ok ? "ok" : "no";
+  save(); render();
+}
+
+function fillOpen(k, ans) { S.openTxt[k] = ans; S.openSt[k] = "ok"; save(); render(); }
+
+function grammarMasterHtml(g) {
+  return `
+    <div class="print-block rounded-2xl border-2 border-amber-500/40 bg-white dark:bg-slate-900 p-4 sm:p-6 mb-5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">${esc(g.ref)}</span>
+          <h3 class="text-lg sm:text-xl font-extrabold mt-1">📐 ${esc(g.title)}</h3>
+        </div>
+        <p class="text-sm font-bold text-amber-700 dark:text-amber-300 ar">${esc(g.arTitle)}</p>
+      </div>
+
+      ${S.ar ? `<div class="ar bg-amber-500/10 border-r-4 border-amber-500 p-3.5 rounded-xl text-sm leading-relaxed mb-5"><strong>💡 الشرح التفصيلي:</strong><br>${esc(g.conceptAr)}</div>` : ""}
+
+      <h4 class="font-extrabold text-sm mb-2.5 ar">1️⃣ الصيغ والتراكيب القواعدية:</h4>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-5">
+        ${g.formulas.map(f => `
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 border-t-4 border-t-amber-500 p-3.5">
+            <div class="text-xs font-extrabold text-amber-700 dark:text-amber-300 ar mb-1">📌 ${esc(f[0])}</div>
+            <div class="font-bold text-xs sm:text-sm bg-white dark:bg-slate-900 px-3 py-2 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 text-teal-700 dark:text-teal-300 mb-1">${esc(f[1])}</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 ar">💡 ${esc(f[2])}</div>
+          </div>`).join("")}
+      </div>
+
+      <h4 class="font-extrabold text-sm mb-2 ar">2️⃣ جدول المقارنة المرجعي:</h4>
+      <div class="overflow-x-auto mb-5 rounded-xl border border-slate-200 dark:border-slate-700">
+        <table class="w-full text-xs sm:text-sm text-left min-w-[520px]">
+          <thead class="bg-teal-500/10 font-extrabold">
+            <tr>${g.tblH.map(h => `<th class="p-3 border-b border-slate-200 dark:border-slate-700">${esc(h)}</th>`).join("")}</tr>
+          </thead>
+          <tbody>
+            ${g.tblR.map(r => `<tr class="border-b border-slate-200/70 dark:border-slate-800">${r.map((c, ci) => `<td class="p-3 ${ci===0?"font-extrabold text-teal-700 dark:text-teal-300":""}">${esc(c)}</td>`).join("")}</tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+
+      <h4 class="font-extrabold text-sm mb-2.5 ar">3️⃣ أمثلة تطبيقية ناطقة:</h4>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 mb-5">
+        ${g.exs.map((ex, i) => `
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-3 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300">Example ${i+1}</span>
+              <button type="button" onclick='tts(${JSON.stringify(ex[0])})' class="no-print px-2.5 py-1 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-[11px] font-bold">🔊 استمع</button>
+            </div>
+            <p class="font-bold text-sm mt-0.5">${esc(ex[0])}</p>
+            ${S.ar ? `<p class="text-xs text-slate-500 dark:text-slate-400 ar">${esc(ex[1])}</p>` : ""}
+          </div>`).join("")}
+      </div>
+
+      <div class="rounded-xl bg-rose-500/10 border border-rose-500/30 border-r-4 border-r-rose-500 p-4 ar">
+        <h4 class="font-extrabold text-rose-700 dark:text-rose-300 text-sm mb-1.5">⚠️ تنبيهات الامتحان وأخطاء شائعة:</h4>
+        <ul class="list-disc pr-5 space-y-1 text-xs sm:text-sm">${g.traps.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      </div>
+    </div>
+
+    <h4 class="font-extrabold text-base mb-2.5">🎯 تدريبات الاختيار من متعدد (Grammar MCQs)</h4>
+    ${g.mcqs.map((q, i) => mcqHtml(`${g.id}_m_${i}`, q, `U${g.u} Grammar`)).join("")}
+
+    <h4 class="font-extrabold text-base mt-4 mb-2.5">✍️ تدريبات التحويل (Do as shown between brackets)</h4>
+    ${g.dos.map((d, i) => openHtml(`${g.id}_d_${i}`, d)).join("")}
+  `;
+}
+
+/* ============================================================================
+   8. TAB NAVIGATION & VIEWS
+   ============================================================================ */
+function setTab(t) { stopTts(); S.tab = t; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+
+function renderNav() {
+  const tabs = [
+    { id: "units", lbl: "📚 الوحدات (5–8)", c: "teal" },
+    { id: "grammar", lbl: "📐 القواعد (8)", c: "amber" },
+    { id: "exams", lbl: "📝 الاختبارات (6)", c: "indigo" },
+    { id: "glossary", lbl: "📖 القاموس والأفعال", c: "emerald" },
+    { id: "dashboard", lbl: "📊 لوحة التقدم ونقاط الضعف", c: "rose" }
+  ];
+  document.getElementById("navBar").innerHTML = tabs.map(t => {
+    const on = S.tab === t.id;
+    const activeCls = t.c === "amber" ? "bg-amber-500 text-slate-950 border-amber-500 shadow"
+                    : t.c === "indigo" ? "bg-indigo-600 text-white border-indigo-600 shadow"
+                    : t.c === "rose" ? "bg-rose-600 text-white border-rose-600 shadow"
+                    : "bg-teal-600 text-white border-teal-600 shadow";
+    const idleCls = "bg-transparent border-slate-200 dark:border-slate-700 hover:border-teal-500";
+    return `<button type="button" onclick="setTab('${t.id}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap border transition ${on ? activeCls : idleCls}">${t.lbl}</button>`;
+  }).join("");
+}
+
+function lessonKeys(l) {
+  const ks = [];
+  if (l.gramId) {
+    const g = GRAMMAR.find(x => x.id === l.gramId);
+    if (g) {
+      g.mcqs.forEach((_, i) => ks.push(`r_${g.id}_m_${i}`));
+      g.dos.forEach((_, i) => ks.push(`r_${g.id}_d_${i}`));
+    }
+  }
+  (l.mcqs || []).forEach((_, i) => ks.push(`r_${l.id}_m_${i}`));
+  (l.dos || []).forEach((_, i) => ks.push(`r_${l.id}_d_${i}`));
+  if (l.writing) ks.push(`r_${l.id}_wp1`, `r_${l.id}_wp2`);
+  return ks;
+}
+
+function renderUnitsTab() {
+  const u = UNITS[S.uIdx];
+  const l = u.lessons[S.lIdx];
+  const ks = lessonKeys(l);
+  const allOn = ks.length > 0 && ks.every(k => !!S.rev[k]);
+
+  let content = "";
+  if (l.vocab) {
+    content += `<div class="mb-4"><p class="text-xs font-bold text-slate-500 mb-1.5 ar">🔊 المفردات المستهدفة (اضغط للاستماع):</p><div class="flex flex-wrap gap-1.5">${
+      l.vocab.map(w => `<button type="button" onclick='tts(${JSON.stringify(w)},0.85)' class="px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 hover:bg-sky-600 hover:text-white text-xs font-bold transition">🔊 ${esc(w)}</button>`).join("")
+    }</div></div>`;
+  }
+  if (l.passage) {
+    content += `
+      <div class="no-print flex flex-wrap gap-2 bg-slate-100 dark:bg-slate-800 p-2.5 rounded-xl mb-3">
+        <button type="button" onclick='tts(${JSON.stringify(l.passage)})' class="px-3.5 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-bold">🔊 استمع للنص</button>
+        <button type="button" onclick="stopTts()" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border text-xs font-bold">⏹ إيقاف</button>
+      </div>
+      <div class="bg-teal-500/5 border border-teal-500/20 rounded-2xl p-4 whitespace-pre-line leading-relaxed text-sm sm:text-base mb-5">${esc(l.passage)}</div>`;
+  }
+  if (l.audio) {
+    content += `
+      <div class="no-print bg-sky-500/10 border border-sky-500/30 p-3.5 rounded-2xl mb-4">
+        <div class="flex flex-wrap items-center gap-2 mb-2.5">
+          <button type="button" onclick='playTrackSentences(${JSON.stringify(l.audio)},0)' class="px-3.5 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-bold">🎧 تشغيل جملة بجملة</button>
+          <button type="button" onclick="stopTts()" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border text-xs font-bold">⏹ إيقاف</button>
+          <select onchange="S.ttsRate=parseFloat(this.value)" class="px-2.5 py-1.5 rounded-xl border bg-white dark:bg-slate-900 text-xs font-bold">
+            <option value="0.75" ${S.ttsRate===0.75?"selected":""}>سرعة 0.75x (بطيء)</option>
+            <option value="0.9" ${S.ttsRate===0.9?"selected":""}>سرعة 0.9x (متوسط)</option>
+            <option value="1.05" ${S.ttsRate===1.05?"selected":""}>سرعة 1.05x (طبيعي)</option>
+          </select>
+          <button type="button" onclick="document.getElementById('audioUpload').click()" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">📂 إرفاق صوت MP3 حقيقي</button>
+          <button type="button" onclick="document.getElementById('trBox').classList.toggle('hidden')" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border text-xs font-bold">📄 النص المسموع</button>
+        </div>
+        ${S.teacherAudioUrl ? `<audio controls src="${S.teacherAudioUrl}" class="w-full mt-2"></audio>` : ""}
+        <div id="trBox" class="hidden mt-3 bg-white dark:bg-slate-900 rounded-xl p-3.5 space-y-1.5 text-sm">
+          ${l.audio.map((st, si) => `<p data-sidx="${si}" onclick='playTrackSentences(${JSON.stringify(l.audio)},${si})' class="cursor-pointer hover:bg-teal-500/10 px-2 py-1 rounded">${esc(st)}</p>`).join("")}
+        </div>
+      </div>`;
+  }
+  if (l.speak) {
+    content += `
+      <div class="border-2 border-dashed border-teal-500 rounded-2xl p-4 mb-5">
+        <p class="text-xs font-extrabold ar mb-1">🎙️ نموذج التحدث (Speaking Prompt):</p>
+        <p class="font-bold text-sm bg-slate-100 dark:bg-slate-800 p-3 rounded-xl mb-2">"${esc(l.speak)}"</p>
+        <button type="button" onclick='tts(${JSON.stringify(l.speak)},0.9)' class="no-print px-3.5 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-bold">🔊 استمع للنطق النموذجي</button>
+      </div>`;
+  }
+  if (l.gramId) {
+    const g = GRAMMAR.find(x => x.id === l.gramId);
+    if (g) content += grammarMasterHtml(g);
+  }
+  if (l.writing) {
+    const ws = S.write[l.id] || {};
+    const linkers = ["First,", "In addition,", "For example,", "because", "therefore,", "As a result,", "However,", "In conclusion,"];
+    const r1 = `r_${l.id}_wp1`, r2 = `r_${l.id}_wp2`;
+    content += `
+      <div class="border-2 border-dashed border-teal-500 rounded-2xl p-4 sm:p-5 mb-4">
+        <h4 class="font-extrabold text-base mb-1">✍️ Two-Paragraph Report Studio</h4>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-semibold mb-3">${esc(l.writing.prompt)}</p>
+        <div class="no-print flex flex-wrap gap-1.5 mb-4">
+          ${linkers.map(lk => `<button type="button" onclick="insLnk('${l.id}','${lk}')" class="px-2.5 py-1 rounded-lg bg-violet-500/15 text-violet-800 dark:text-violet-300 border border-violet-500/30 text-xs font-bold">+ ${lk}</button>`).join("")}
+        </div>
+        <div class="mb-3">
+          <div class="flex justify-between items-center mb-1"><label class="text-xs sm:text-sm font-extrabold">${esc(l.writing.p1H)}</label>${revBtn(r1)}</div>
+          <textarea rows="3" id="wp1_${l.id}" onfocus="window.actBox='wp1_${l.id}'" oninput="svUW('${l.id}')" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">${esc(ws.p1||"")}</textarea>
+          ${S.rev[r1] ? `<div class="mt-1.5 p-3 rounded-xl bg-emerald-500/15 border-l-4 border-emerald-500 text-xs sm:text-sm font-bold flex flex-wrap justify-between items-center gap-2"><span>✅ ${esc(l.writing.p1M)}</span><button onclick='cpUW("${l.id}","p1",${JSON.stringify(l.writing.p1M)})' class="no-print px-2.5 py-1 rounded bg-white dark:bg-slate-800 border text-xs">📋 إدراج</button></div>` : ""}
+        </div>
+        <div>
+          <div class="flex justify-between items-center mb-1"><label class="text-xs sm:text-sm font-extrabold">${esc(l.writing.p2H)}</label>${revBtn(r2)}</div>
+          <textarea rows="3" id="wp2_${l.id}" onfocus="window.actBox='wp2_${l.id}'" oninput="svUW('${l.id}')" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">${esc(ws.p2||"")}</textarea>
+          ${S.rev[r2] ? `<div class="mt-1.5 p-3 rounded-xl bg-emerald-500/15 border-l-4 border-emerald-500 text-xs sm:text-sm font-bold flex flex-wrap justify-between items-center gap-2"><span>✅ ${esc(l.writing.p2M)}</span><button onclick='cpUW("${l.id}","p2",${JSON.stringify(l.writing.p2M)})' class="no-print px-2.5 py-1 rounded bg-white dark:bg-slate-800 border text-xs">📋 إدراج</button></div>` : ""}
+        </div>
+      </div>`;
+  }
+  if (l.mcqs) content += l.mcqs.map((q, i) => mcqHtml(`${l.id}_m_${i}`, q, `U${u.num} ${l.skill}`)).join("");
+  if (l.dos) content += l.dos.map((d, i) => openHtml(`${l.id}_d_${i}`, d)).join("");
+
+  return `
+    <div class="no-print grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-5">
+      ${UNITS.map((ut, idx) => `
+        <button type="button" onclick="stopTts();S.uIdx=${idx};S.lIdx=0;render();"
+          class="p-3 rounded-2xl border text-left transition flex items-center gap-2.5 ${
+            idx === S.uIdx ? "bg-teal-600 text-white border-teal-600 shadow-md" : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-teal-500"
+          }">
+          <span class="text-2xl">${ut.icon}</span>
+          <div class="min-w-0">
+            <div class="text-[11px] font-extrabold opacity-85">UNIT ${ut.num}</div>
+            <div class="text-xs sm:text-sm font-extrabold truncate">${esc(ut.title)}</div>
+          </div>
+        </button>`).join("")}
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <aside class="no-print lg:col-span-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3">
+        <div class="pb-2 mb-2 border-b border-slate-200 dark:border-slate-800">
+          <div class="text-xs font-extrabold text-teal-600">UNIT ${u.num}</div>
+          <div class="text-xs font-bold ar text-slate-500">${esc(u.arTitle)}</div>
+        </div>
+        <div class="flex lg:flex-col gap-1.5 overflow-x-auto no-sb">
+          ${u.lessons.map((it, idx) => `
+            <button type="button" onclick="stopTts();S.lIdx=${idx};render();"
+              class="text-left px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap lg:whitespace-normal transition ${
+                idx === S.lIdx ? "bg-teal-600 text-white shadow" : "hover:bg-teal-500/10"
+              }">${it.num}: ${it.skill}</button>`).join("")}
+        </div>
+      </aside>
+
+      <section class="lg:col-span-9 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3 py-1 rounded-full bg-teal-600 text-white text-xs font-extrabold">${u.icon} Unit ${u.num} • ${l.num}</span>
+          <div class="no-print flex flex-wrap gap-1.5">
+            ${ks.length ? `<button type="button" onclick='togMaster(${JSON.stringify(ks)})' class="px-3 py-1.5 rounded-xl text-xs font-extrabold border ${allOn?"bg-amber-500 text-slate-950 border-amber-500":"bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40"}">${allOn?"🙈 إخفاء جميع الإجابات":"👁️ إظهار جميع الإجابات"}</button>` : ""}
+            ${S.lIdx > 0 ? `<button onclick="S.lIdx--;render()" class="px-3 py-1.5 rounded-xl border text-xs font-bold">⬅ السابق</button>` : ""}
+            ${S.lIdx < u.lessons.length - 1 ? `<button onclick="S.lIdx++;render()" class="px-3 py-1.5 rounded-xl border text-xs font-bold">التالي ➡</button>` : ""}
+          </div>
+        </div>
+        <h2 class="text-lg sm:text-xl font-extrabold mb-2">${esc(l.title)}</h2>
+        ${S.ar && l.arHint ? `<div class="ar bg-teal-500/10 border-r-4 border-teal-500 p-3 rounded-xl text-xs sm:text-sm mb-4">💡 ${esc(l.arHint)}</div>` : ""}
+        ${content}
+      </section>
+    </div>`;
+}
+
+function svUW(lid) {
+  S.write[lid] = {
+    p1: (document.getElementById(`wp1_${lid}`) || {}).value || "",
+    p2: (document.getElementById(`wp2_${lid}`) || {}).value || ""
+  };
+}
+function cpUW(lid, k, txt) { if (!S.write[lid]) S.write[lid] = {}; S.write[lid][k] = txt; render(); }
+function insLnk(lid, lk) {
+  const id = window.actBox || `wp1_${lid}`;
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.value = (el.value ? el.value.trim() + " " : "") + lk + " ";
+  el.focus(); svUW(lid);
+}
+
+function renderGrammarTab() {
+  const g = GRAMMAR[S.gIdx];
+  const ks = [...g.mcqs.map((_, i) => `r_${g.id}_m_${i}`), ...g.dos.map((_, i) => `r_${g.id}_d_${i}`)];
+  const allOn = ks.every(k => !!S.rev[k]);
+
+  return `
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <aside class="no-print lg:col-span-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3">
+        <div class="pb-2 mb-2 border-b border-slate-200 dark:border-slate-800 ar">
+          <strong class="text-xs sm:text-sm text-amber-600 dark:text-amber-400">📐 موسوعة القواعد (7B)</strong>
+          <p class="text-[11px] text-slate-500">8 قواعد مقررة مع شرح الأخطاء</p>
+        </div>
+        <div class="flex lg:flex-col gap-1.5 overflow-x-auto no-sb">
+          ${GRAMMAR.map((it, idx) => `
+            <button type="button" onclick="stopTts();S.gIdx=${idx};render();"
+              class="text-left px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap lg:whitespace-normal transition ${
+                idx === S.gIdx ? "bg-amber-500 text-slate-950 shadow font-extrabold" : "hover:bg-amber-500/10"
+              }">U${it.u}: ${esc(it.title)}</button>`).join("")}
+        </div>
+      </aside>
+
+      <section class="lg:col-span-9">
+        <div class="no-print flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3 py-1 rounded-full bg-amber-500 text-slate-950 text-xs font-extrabold">قاعدة ${S.gIdx + 1} من ${GRAMMAR.length}</span>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick='togMaster(${JSON.stringify(ks)})' class="px-3 py-1.5 rounded-xl text-xs font-extrabold border ${allOn?"bg-amber-500 text-slate-950 border-amber-500":"bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40"}">${allOn?"🙈 إخفاء جميع الإجابات":"👁️ إظهار جميع الإجابات"}</button>
+            ${S.gIdx > 0 ? `<button onclick="S.gIdx--;render()" class="px-3 py-1.5 rounded-xl border bg-white dark:bg-slate-900 text-xs font-bold">⬅ السابقة</button>` : ""}
+            ${S.gIdx < GRAMMAR.length - 1 ? `<button onclick="S.gIdx++;render()" class="px-3 py-1.5 rounded-xl border bg-white dark:bg-slate-900 text-xs font-bold">التالية ➡</button>` : ""}
+          </div>
+        </div>
+        ${grammarMasterHtml(g)}
+      </section>
+    </div>`;
+}
+
+/* ============================================================================
+   9. EXAMS + QUICK REVIEW MODE + WRITING SELF-ASSESSMENT RUBRIC
+   ============================================================================ */
+function calcScore(ex) {
+  let s = 0;
+  ex.vMcq.forEach((q, i) => { if (S.mcq[`${ex.id}_vm_${i}`] === q.a) s += 2; });
+  ex.vFill.forEach((q, i) => { if ((S.fill[`${ex.id}_vf_${i}`] || "").toLowerCase() === q.ans.toLowerCase()) s += 1.5; });
+  ex.rcMcq.forEach((q, i) => { if (S.mcq[`${ex.id}_rm_${i}`] === q.a) s += 2; });
+  ex.rcOpen.forEach((_, i) => { if (S.openSt[`${ex.id}_ro_${i}`] === "ok") s += 2; });
+  ex.gMcq.forEach((q, i) => { if (S.mcq[`${ex.id}_gm_${i}`] === q.a) s += 2; });
+  ex.gDo.forEach((_, i) => { if (S.openSt[`${ex.id}_gd_${i}`] === "ok") s += 2; });
+  const w = S.write[ex.id] || {};
+  const pCnt = ["p1_t","p1_d","p1_c","p2_t","p2_d","p2_c"].filter(k => (w[k] || "").trim().length > 8).length;
+  if (pCnt >= 4) s += 2; else if (pCnt >= 2) s += 1;
+  const full = (w.full || "").trim();
+  if (full.length > 25) {
+    const sents = full.split(/[.!?]+/).filter(x => x.trim().split(/\s+/).length >= 3).length;
+    s += Math.min(16, Math.round((sents / 8) * 16));
+  }
+  return s;
+}
+
+function examKeys(ex) {
+  const ks = [];
+  ex.vMcq.forEach((_, i) => ks.push(`r_${ex.id}_vm_${i}`));
+  ex.vFill.forEach((_, i) => ks.push(`r_${ex.id}_vf_${i}`));
+  ex.rcMcq.forEach((_, i) => ks.push(`r_${ex.id}_rm_${i}`));
+  ex.rcOpen.forEach((_, i) => ks.push(`r_${ex.id}_ro_${i}`));
+  ex.gMcq.forEach((_, i) => ks.push(`r_${ex.id}_gm_${i}`));
+  ex.gDo.forEach((_, i) => ks.push(`r_${ex.id}_gd_${i}`));
+  ["p1_t","p1_d","p1_c","p2_t","p2_d","p2_c","full"].forEach(k => ks.push(`r_${ex.id}_w_${k}`));
+  return ks;
+}
+
+function renderExamsTab() {
+  const ex = EXAMS[S.exIdx];
+  const sc = calcScore(ex);
+  const ks = examKeys(ex);
+  const allOn = ks.every(k => !!S.rev[k]);
+  const w = S.write[ex.id] || {};
+  const fullTxt = w.full || "";
+  const sents = fullTxt.trim() ? fullTxt.trim().split(/[.!?]+/).filter(x => x.trim().split(/\s+/).length >= 3).length : 0;
+  const rub = S.rubric[ex.id] || {};
+  const rubItems = [
+    ["r1", "الترابط وتنظيم الفقرتين (مقدمة لكل فقرة وتفاصيل وخاتمة)"],
+    ["r2", "استخدام الروابط (First, In addition, However, In conclusion)"],
+    ["r3", "عدد الجمل لا يقل عن 8 جمل صحيحة ومتكاملة"],
+    ["r4", "سلامة القواعد والإملاء وعلامات الترقيم (Capital letters & full stops)"]
+  ];
+  const rubScore = rubItems.filter(([k]) => !!rub[k]).length;
+
+  const planField = (fld, lbl) => {
+    const rk = `r_${ex.id}_w_${fld}`;
+    const on = !!S.rev[rk];
+    return `
+      <div class="mb-2.5">
+        <div class="flex justify-between items-center gap-2 mb-1">
+          <label class="text-xs font-extrabold">${lbl}</label>
+          ${revBtn(rk, "👁️ إظهار", "🙈 إخفاء")}
+        </div>
+        <input type="text" id="ew_${fld}" value="${esc(w[fld]||"")}" onfocus="window.exBox='ew_${fld}'"
+          oninput="svExW('${ex.id}','${fld}',this.value)" placeholder="${lbl}..."
+          class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm" />
+        ${on ? `<div class="mt-1 p-2 rounded-xl bg-emerald-500/15 border-l-4 border-emerald-500 text-xs font-bold flex justify-between items-center gap-2"><span>✅ ${esc(ex.wModel[fld])}</span><button onclick='cpExW("${ex.id}","${fld}")' class="no-print px-2 py-0.5 rounded bg-white dark:bg-slate-800 border text-[11px]">📋 إدراج</button></div>` : ""}
+      </div>`;
+  };
+
+  const quickRevHtml = S.quickRev ? `
+    <div class="bg-amber-500/10 border-2 border-amber-500 rounded-2xl p-4 sm:p-5 mb-5 ar">
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="font-extrabold text-base text-amber-800 dark:text-amber-300">⚡ المراجعة السريعة قبل الاختبار (ملخص القواعد الـ 8 في شاشة واحدة)</h3>
+        <button onclick="S.quickRev=false;render()" class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-bold">إغلاق ✕</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+        ${GRAMMAR.map(g => `
+          <div class="bg-white dark:bg-slate-900 p-3 rounded-xl border border-amber-500/30">
+            <div class="font-extrabold text-teal-700 dark:text-teal-300">U${g.u}: ${esc(g.title)}</div>
+            <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">${esc(g.formulas[0][1])}</div>
+            <div class="text-[11px] text-rose-600 dark:text-rose-400 mt-1">${esc(g.traps[0])}</div>
+          </div>`).join("")}
+      </div>
+    </div>` : "";
+
+  return `
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <aside class="no-print lg:col-span-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3">
+        <div class="pb-2 mb-2 border-b border-slate-200 dark:border-slate-800 ar">
+          <strong class="text-xs sm:text-sm text-indigo-600 dark:text-indigo-400">📝 اختبارات الفصل الثاني (7B)</strong>
+          <p class="text-[11px] text-slate-500">مصنفة حسب المستوى • 60 درجة</p>
+        </div>
+        <div class="flex lg:flex-col gap-1.5 overflow-x-auto no-sb">
+          ${EXAMS.map((it, idx) => `
+            <button type="button" onclick="stopTts();S.exIdx=${idx};render();"
+              class="text-right ar px-3 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap lg:whitespace-normal flex flex-col gap-1 transition ${
+                idx === S.exIdx ? "bg-indigo-600 text-white shadow" : "hover:bg-indigo-500/10 border border-transparent"
+              }">
+              <div class="flex justify-between items-center w-full gap-2">
+                <span>${esc(it.badge)}</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-black/15 dark:bg-white/15">${calcScore(it)}/60</span>
+              </div>
+              <span class="text-[10px] opacity-80">${esc(it.level)}</span>
+            </button>`).join("")}
+        </div>
+      </aside>
+
+      <section class="lg:col-span-9">
+        <div class="no-print sticky top-14 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-2 border-indigo-500 rounded-2xl p-3 mb-4 shadow-md flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs sm:text-sm font-extrabold">📊 الدرجة: ${sc} / 60</span>
+            <span id="tDisp" class="px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono text-xs sm:text-sm font-extrabold">⏱️ ${fmtTime(S.timer)}</span>
+            <button onclick="togTimer()" class="px-2.5 py-1 rounded-xl border text-xs font-bold">${S.timerOn ? "⏸ إيقاف" : "▶️ ساعتين"}</button>
+            <button onclick="rstTimer()" class="px-2 py-1 rounded-xl border text-xs font-bold">↺</button>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" onclick="S.quickRev=!S.quickRev;render()" class="px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/40 text-xs font-extrabold">⚡ مراجعة سريعة</button>
+            <button type="button" onclick='togMaster(${JSON.stringify(ks)})' class="px-3 py-1.5 rounded-xl text-xs font-extrabold border ${allOn?"bg-amber-500 text-slate-950 border-amber-500":"bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40"}">
+              ${allOn ? "🙈 إخفاء جميع الإجابات" : "👁️ إظهار جميع الإجابات"}
+            </button>
+          </div>
+        </div>
+
+        ${quickRevHtml}
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-1">
+            <h2 class="text-lg sm:text-xl font-extrabold">${esc(ex.title)}</h2>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-bold">${esc(ex.level)}</span>
+          </div>
+          <p class="text-xs text-slate-500 ar mb-4">امتحان نهاية الفترة الدراسية الثانية (Units 5, 6, 7, 8) — الدرجة الكلية: 60 درجة</p>
+
+          <div class="bg-indigo-500/10 border border-indigo-500/25 rounded-xl px-4 py-2.5 mb-3 flex justify-between items-center">
+            <h3 class="font-extrabold text-sm sm:text-base">I. Reading (30 Marks) — A. Vocabulary (14 Marks)</h3>
+            <span class="text-xs font-bold">8 + 6 Marks</span>
+          </div>
+          <p class="text-xs sm:text-sm font-bold mb-2">a) Choose the correct answer from a, b, c or d: (4 × 2 = 8 Marks)</p>
+          ${ex.vMcq.map((q, i) => mcqHtml(`${ex.id}_vm_${i}`, q, "Vocabulary")).join("")}
+
+          <p class="text-xs sm:text-sm font-bold mt-4 mb-2">b) Fill in the spaces with words from the list: (4 × 1½ = 6 Marks)</p>
+          <div class="flex flex-wrap gap-1.5 p-3 rounded-xl bg-slate-100 dark:bg-slate-800 mb-3">
+            <span class="text-xs font-extrabold mr-1">Word Bank:</span>
+            ${ex.vBank.map(w => `<button type="button" onclick='tts(${JSON.stringify(w)},0.9)' class="px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-900 border text-xs font-bold">🔊 ${esc(w)}</button>`).join("")}
+          </div>
+          ${ex.vFill.map((f, i) => {
+            const fk = `${ex.id}_vf_${i}`;
+            const rk = `r_${fk}`;
+            const val = S.fill[fk] || "";
+            const ok = val && val.toLowerCase() === f.ans.toLowerCase();
+            const on = !!S.rev[rk];
+            const pts = f.q.split("__________");
+            return `
+              <div class="print-block bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 mb-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="font-bold text-sm sm:text-base leading-loose">
+                    ${esc(pts[0])}
+                    <select onchange="S.fill['${fk}']=this.value;if(this.value.toLowerCase()==='${f.ans.toLowerCase()}'){S.xp+=10;}save();render();"
+                      class="mx-1 px-2.5 py-1 rounded-xl border-2 font-extrabold text-sm bg-slate-50 dark:bg-slate-800 ${val ? (ok ? "border-emerald-500 text-emerald-700 dark:text-emerald-300" : "border-rose-500 text-rose-600") : "border-indigo-400"}">
+                      <option value="">-- اختر --</option>
+                      ${ex.vBank.map(w => `<option value="${esc(w)}" ${val.toLowerCase()===w.toLowerCase()?"selected":""}>${esc(w)}</option>`).join("")}
+                    </select>
+                    ${esc(pts[1] || "")}
+                  </div>
+                  ${revBtn(rk)}
+                </div>
+                ${on ? `<div class="mt-2 px-3 py-1.5 rounded-xl bg-emerald-500/15 border-l-4 border-emerald-500 text-xs font-bold">✅ الكلمة الصحيحة: ${esc(f.ans)}</div>` : ""}
+              </div>`;
+          }).join("")}
+
+          <div class="bg-indigo-500/10 border border-indigo-500/25 rounded-xl px-4 py-2.5 mt-6 mb-3 flex justify-between items-center">
+            <h3 class="font-extrabold text-sm sm:text-base">B. Reading Comprehension — ${esc(ex.pTitle)} (16 Marks)</h3>
+            <button type="button" onclick='tts(${JSON.stringify(ex.passage)})' class="no-print px-3 py-1 rounded-xl bg-teal-600 text-white text-xs font-bold">🔊 استمع للقطعة</button>
+          </div>
+          <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 whitespace-pre-line leading-relaxed text-sm sm:text-base mb-4">${esc(ex.passage)}</div>
+          <p class="text-xs sm:text-sm font-bold mb-2">a) Choose the correct answer from a, b, c or d: (6 × 2 = 12 Marks)</p>
+          ${ex.rcMcq.map((q, i) => mcqHtml(`${ex.id}_rm_${i}`, q, "Reading")).join("")}
+          <p class="text-xs sm:text-sm font-bold mt-4 mb-2">b) Answer the following questions: (2 × 2 = 4 Marks)</p>
+          ${ex.rcOpen.map((q, i) => openHtml(`${ex.id}_ro_${i}`, q)).join("")}
+
+          <div class="bg-indigo-500/10 border border-indigo-500/25 rounded-xl px-4 py-2.5 mt-6 mb-3 flex justify-between items-center">
+            <h3 class="font-extrabold text-sm sm:text-base">II. Writing (30 Marks) — A. Grammar (12 Marks)</h3>
+            <span class="text-xs font-bold">Units 5–8</span>
+          </div>
+          <p class="text-xs sm:text-sm font-bold mb-2">a) Choose the correct answer from a, b, c or d: (4 × 2 = 8 Marks)</p>
+          ${ex.gMcq.map((q, i) => mcqHtml(`${ex.id}_gm_${i}`, q, "Grammar")).join("")}
+          <p class="text-xs sm:text-sm font-bold mt-4 mb-2">b) Do as required between brackets: (2 × 2 = 4 Marks)</p>
+          ${ex.gDo.map((q, i) => openHtml(`${ex.id}_gd_${i}`, q)).join("")}
+
+          <div class="bg-indigo-500/10 border border-indigo-500/25 rounded-xl px-4 py-2.5 mt-6 mb-3 flex justify-between items-center">
+            <h3 class="font-extrabold text-sm sm:text-base">B. Writing — Two-Paragraph Report (18 Marks)</h3>
+            <span class="text-xs font-bold">Plan 2m + Topic 16m</span>
+          </div>
+          <div class="border-2 border-dashed border-indigo-500/60 rounded-2xl p-4">
+            <p class="font-bold text-xs sm:text-sm mb-3">${esc(ex.wPrompt)}</p>
+            <div class="no-print mb-4">
+              <span class="text-xs text-slate-500 block mb-1">Guide Words:</span>
+              <div class="flex flex-wrap gap-1.5">
+                ${ex.wGuides.map(gw => `<button type="button" onclick="insExGW('${ex.id}','${gw}')" class="px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-800 dark:text-indigo-300 border border-indigo-500/30 text-xs font-bold">+ ${esc(gw)}</button>`).join("")}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-extrabold text-xs text-teal-600 mb-2">📋 ${esc(ex.p1H)}</h4>
+                ${planField("p1_t", "Topic Sentence")}
+                ${planField("p1_d", "Supporting Details")}
+                ${planField("p1_c", "Concluding Sentence")}
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-extrabold text-xs text-indigo-600 mb-2">📋 ${esc(ex.p2H)}</h4>
+                ${planField("p2_t", "Topic Sentence")}
+                ${planField("p2_d", "Supporting Details")}
+                ${planField("p2_c", "Concluding Sentence")}
+              </div>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap justify-between items-center gap-2 mb-1.5">
+                <label class="font-extrabold text-xs sm:text-sm">✍️ Full Report (16 Marks — At least 8 sentences):</label>
+                <div class="no-print flex gap-1.5">
+                  <button type="button" onclick="mergePlan('${ex.id}')" class="px-2.5 py-1 rounded-xl border text-xs font-bold">⚡ تجميع المخطط</button>
+                  ${revBtn(`r_${ex.id}_w_full`, "👁️ إظهار الموضوع النموذجي", "🙈 إخفاء")}
+                </div>
+              </div>
+              <textarea rows="6" id="ew_full" onfocus="window.exBox='ew_full'" oninput="svExW('${ex.id}','full',this.value)"
+                placeholder="Write your two-paragraph report here..."
+                class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">${esc(fullTxt)}</textarea>
+              <div class="flex justify-between items-center text-xs font-bold mt-1">
+                <span class="${sents >= 8 ? "text-emerald-600" : "text-slate-500"}">📊 عدد الجمل: ${sents} / 8 جمل</span>
+                <button type="button" onclick='tts(document.getElementById("ew_full").value || ${JSON.stringify(ex.wModel.full)})' class="no-print px-2.5 py-1 rounded-lg bg-teal-600 text-white">🔊 استمع للموضوع</button>
+              </div>
+
+              <!-- Self-Assessment Rubric -->
+              <div class="mt-4 p-3.5 rounded-xl bg-teal-500/10 border border-teal-500/30 ar">
+                <div class="flex justify-between items-center mb-2">
+                  <strong class="text-xs sm:text-sm text-teal-800 dark:text-teal-300">✅ بطاقة التقييم الذاتي للتقرير (Rubric):</strong>
+                  <span class="px-2.5 py-0.5 rounded-full bg-teal-600 text-white text-xs font-extrabold">${rubScore} / 4 معايير</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${rubItems.map(([rk, lbl]) => `
+                    <label class="flex items-center gap-2 text-xs cursor-pointer bg-white dark:bg-slate-900 p-2 rounded-lg border border-slate-200 dark:border-slate-700">
+                      <input type="checkbox" ${rub[rk] ? "checked" : ""} onchange="togRub('${ex.id}','${rk}')" class="w-4 h-4 accent-teal-600" />
+                      <span>${lbl}</span>
+                    </label>`).join("")}
+                </div>
+              </div>
+
+              ${S.rev[`r_${ex.id}_w_full`] ? `
+                <div class="mt-3 p-3.5 rounded-xl bg-emerald-500/15 border-l-4 border-emerald-500 text-xs sm:text-sm whitespace-pre-line">
+                  <div class="flex justify-between items-center mb-2">
+                    <strong>✅ الموضوع النموذجي الكامل:</strong>
+                    <button onclick='cpExW("${ex.id}","full")' class="no-print px-2.5 py-1 rounded bg-white dark:bg-slate-800 border text-xs font-bold">📋 إدراج</button>
+                  </div>
+                  ${esc(ex.wModel.full)}
+                </div>` : ""}
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>`;
+}
+
+function togRub(exId, rk) {
+  if (!S.rubric[exId]) S.rubric[exId] = {};
+  S.rubric[exId][rk] = !S.rubric[exId][rk];
+  render();
+}
+function svExW(exId, fld, val) { if (!S.write[exId]) S.write[exId] = {}; S.write[exId][fld] = val; }
+function cpExW(exId, fld) { const ex = EXAMS[S.exIdx]; if (!S.write[exId]) S.write[exId] = {}; S.write[exId][fld] = ex.wModel[fld]; render(); }
+function insExGW(exId, gw) {
+  const id = window.exBox || "ew_full";
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.value = (el.value ? el.value.trim() + " " : "") + gw + " ";
+  el.focus();
+  svExW(exId, id.replace("ew_", ""), el.value);
+  render();
+}
+function mergePlan(exId) {
+  const w = S.write[exId] || {};
+  const p1 = [w.p1_t, w.p1_d, w.p1_c].filter(Boolean).join(" ");
+  const p2 = [w.p2_t, w.p2_d, w.p2_c].filter(Boolean).join(" ");
+  if (!p1 && !p2) { toast("اكتب المخطط أولاً أو أدرج نماذجه", false); return; }
+  svExW(exId, "full", `${p1}\n\n${p2}`.trim());
+  render();
+}
+
+/* ============================================================================
+   10. GLOSSARY & IRREGULAR VERBS (FIXED FOCUS LOSS ON SEARCH!)
+   ============================================================================ */
+function buildGlossaryRows() {
+  const q = S.gQuery.toLowerCase();
+  const rows = GLOSSARY.filter(g => `${g.w} ${g.ar} u${g.u}`.toLowerCase().includes(q));
+  return rows.map(g => `
+    <tr class="border-b border-slate-100 dark:border-slate-800">
+      <td class="p-2.5 font-bold"><button onclick='tts(${JSON.stringify(g.w)},0.88)' class="mr-1 text-teal-600">🔊</button>${esc(g.w)}</td>
+      <td class="p-2.5">U${g.u}</td>
+      <td class="p-2.5 ar font-bold text-teal-700 dark:text-teal-300">${esc(g.ar)}</td>
+    </tr>`).join("");
+}
+
+function buildVerbRows() {
+  const q = S.vQuery.toLowerCase();
+  const rows = VERBS.filter(v => v.join(" ").toLowerCase().includes(q));
+  return rows.map(v => {
+    const rk = `rv_${v[0]}`;
+    const show = !S.vPractice || !!S.rev[rk];
+    return `
+      <tr class="border-b border-slate-100 dark:border-slate-800">
+        <td class="p-2.5 font-bold"><button onclick='tts("${v[0]}, ${v[1].replace("/","or")}, ${v[2]}",0.9)' class="mr-1 text-teal-600">🔊</button>${esc(v[0])}</td>
+        <td class="p-2.5">${show ? esc(v[1]) : "••••"}</td>
+        <td class="p-2.5 font-extrabold text-teal-600 dark:text-teal-400">${show ? esc(v[2]) : "••••"}</td>
+        ${S.vPractice ? `<td class="p-2.5">${revBtn(rk, "👁️ إظهار", "🙈 إخفاء")}</td>` : ""}
+      </tr>`;
+  }).join("");
+}
+
+function filterGlossary(val) { S.gQuery = val; const tb = document.getElementById("gTbody"); if (tb) tb.innerHTML = buildGlossaryRows(); }
+function filterVerbs(val) { S.vQuery = val; const tb = document.getElementById("vTbody"); if (tb) tb.innerHTML = buildVerbRows(); }
+
+function renderGlossaryTab() {
+  const fc = GLOSSARY[S.fcIdx % GLOSSARY.length];
+  return `
+    <div class="no-print bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 mb-6 shadow-sm text-center">
+      <h3 class="font-extrabold text-base sm:text-lg mb-1">🃏 البطاقات التفاعلية ثلاثية الأبعاد (3D Flashcards)</h3>
+      <p class="text-xs text-slate-500 ar text-center mb-3">اضغط على البطاقة لقلبها ومعرفة التعريف والترجمة</p>
+      <div class="persp max-w-md mx-auto h-52 cursor-pointer mb-4" onclick="S.fcFlip=!S.fcFlip;render();">
+        <div class="card3d relative w-full h-full ${S.fcFlip ? "rot-y" : ""}">
+          <div class="back-hide absolute inset-0 rounded-2xl border-2 border-teal-500 bg-slate-50 dark:bg-slate-800 flex flex-col items-center justify-center p-5">
+            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300">Unit ${fc.u} • ${fc.pos}</span>
+            <h4 class="text-2xl font-extrabold text-teal-600 dark:text-teal-400 mt-2">${esc(fc.w)}</h4>
+            <p class="text-xs text-slate-500 mt-1">${esc(fc.ipa)}</p>
+            <span class="text-[11px] text-slate-400 mt-4">اضغط للقلب ↻</span>
+          </div>
+          <div class="back-hide rot-y absolute inset-0 rounded-2xl bg-gradient-to-br from-teal-700 to-slate-900 text-white flex flex-col items-center justify-center p-5">
+            <p class="text-sm font-medium mb-2">${esc(fc.def)}</p>
+            <h4 class="text-xl font-extrabold text-amber-300 ar">${esc(fc.ar)}</h4>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-center gap-2">
+        <button onclick="S.fcIdx=(S.fcIdx-1+GLOSSARY.length)%GLOSSARY.length;S.fcFlip=false;render();" class="px-3.5 py-1.5 rounded-xl border text-xs font-bold">⬅ السابق</button>
+        <button onclick='tts(${JSON.stringify(fc.w)},0.88)' class="px-4 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-bold">🔊 استمع</button>
+        <button onclick="S.fcIdx=(S.fcIdx+1)%GLOSSARY.length;S.fcFlip=false;render();" class="px-3.5 py-1.5 rounded-xl border text-xs font-bold">التالي ➡</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5">
+        <h3 class="font-extrabold text-base mb-2">📖 قاموس الفصل الثاني الناطق (Units 5–8)</h3>
+        <input type="text" value="${esc(S.gQuery)}" oninput="filterGlossary(this.value)" placeholder="🔍 ابحث بالإنجليزية أو العربية..."
+          class="no-print w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm mb-3" />
+        <div class="max-h-96 overflow-y-auto overflow-x-auto no-sb">
+          <table class="w-full text-xs sm:text-sm min-w-[300px]">
+            <thead class="bg-teal-500/10 font-extrabold sticky top-0">
+              <tr><th class="p-2.5 text-left">Word</th><th class="p-2.5 text-left">Unit</th><th class="p-2.5 text-right">المعنى</th></tr>
+            </thead>
+            <tbody id="gTbody">${buildGlossaryRows()}</tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <h3 class="font-extrabold text-base">⚡ الأفعال الشاذة (Irregular Verbs)</h3>
+          <button onclick="S.vPractice=!S.vPractice;render();" class="no-print px-3 py-1 rounded-xl text-xs font-extrabold border ${S.vPractice ? "bg-amber-500 text-slate-950 border-amber-500" : "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40"}">
+            ${S.vPractice ? "👁️ إظهار الكل" : "🙈 وضع التدريب"}
+          </button>
+        </div>
+        <input type="text" value="${esc(S.vQuery)}" oninput="filterVerbs(this.value)" placeholder="🔍 ابحث عن فعل (write, swam, spoken)..."
+          class="no-print w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm mb-3" />
+        <div class="max-h-96 overflow-y-auto overflow-x-auto no-sb">
+          <table class="w-full text-xs sm:text-sm text-left min-w-[320px]">
+            <thead class="bg-amber-500/10 font-extrabold sticky top-0">
+              <tr><th class="p-2.5">Base</th><th class="p-2.5">Past</th><th class="p-2.5">V3</th>${S.vPractice ? `<th class="p-2.5">الإجابة</th>` : ""}</tr>
+            </thead>
+            <tbody id="vTbody">${buildVerbRows()}</tbody>
+          </table>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ============================================================================
+   11. PROGRESS DASHBOARD & WEAKNESS INDICATORS
+   ============================================================================ */
+function renderDashboardTab() {
+  const solvedMcq = Object.keys(S.mcq).length;
+  const solvedOpen = Object.values(S.openSt).filter(v => v === "ok").length;
+  const wrongCats = {};
+  Object.values(S.mcqWrong).forEach(c => { wrongCats[c] = (wrongCats[c] || 0) + 1; });
+  const weakList = Object.entries(wrongCats).sort((a, b) => b[1] - a[1]);
+
+  return `
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 mb-5 shadow-sm ar">
+      <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold">📊 لوحة التقدم ونقاط الضعف — Grade 7B</h2>
+          <p class="text-xs text-slate-500">تعمل بالكامل داخل الذاكرة مع إمكانية حفظ التقدم كملف JSON واستيراده في أي جهاز</p>
+        </div>
+        <div class="no-print flex flex-wrap gap-2">
+          <button onclick="exportProgress()" class="px-3.5 py-2 rounded-xl bg-teal-600 text-white text-xs font-bold">💾 تصدير التقدم (JSON)</button>
+          <button onclick="document.getElementById('importFile').click()" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">📂 استيراد تقدم</button>
+          <button onclick="resetAll()" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">🗑️ تصفير للفصل الجديد</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+        <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-center">
+          <div class="text-2xl font-extrabold text-amber-600">⭐ ${S.xp} XP</div>
+          <div class="text-xs font-bold mt-1">إجمالي النقاط المكتسبة</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-teal-500/10 border border-teal-500/30 text-center">
+          <div class="text-2xl font-extrabold text-teal-600">${solvedMcq + solvedOpen}</div>
+          <div class="text-xs font-bold mt-1">إجمالي الأسئلة المحلولة</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-center">
+          <div class="text-2xl font-extrabold text-rose-600">${Object.keys(S.mcqWrong).length}</div>
+          <div class="text-xs font-bold mt-1">أخطاء تحتاج مراجعة</div>
+        </div>
+      </div>
+
+      <h3 class="font-extrabold text-base mb-3">🎯 مؤشر نقاط الضعف التلقائي:</h3>
+      ${weakList.length === 0
+        ? `<div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-sm font-bold text-emerald-700 dark:text-emerald-300">✅ لا توجد نقاط ضعف مسجلة حالياً — ابدأ بحل التدريبات والاختبارات لرصد الأداء تلقائياً!</div>`
+        : `<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+            ${weakList.map(([cat, cnt]) => `
+              <div class="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 flex justify-between items-center">
+                <div>
+                  <div class="font-extrabold text-sm text-rose-700 dark:text-rose-300">${esc(cat)}</div>
+                  <div class="text-xs text-slate-600 dark:text-slate-300">عدد الأخطاء المسجلة: ${cnt}</div>
+                </div>
+                <button onclick="setTab('${cat.includes("Grammar") ? "grammar" : "exams"}')" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold">تدرب الآن ⬅</button>
+              </div>`).join("")}
+          </div>`}
+
+      <h3 class="font-extrabold text-base mt-5 mb-3">📝 نتائج الاختبارات التجريبية الستة:</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        ${EXAMS.map((ex, i) => `
+          <div onclick="S.exIdx=${i};setTab('exams')" class="cursor-pointer p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 text-center">
+            <div class="text-xs font-bold text-slate-500">نموذج ${ex.num}</div>
+            <div class="text-lg font-extrabold text-indigo-600 mt-1">${calcScore(ex)} / 60</div>
+          </div>`).join("")}
+      </div>
+    </div>`;
+}
+
+function render() {
+  renderNav();
+  const xpEl = document.getElementById("xpPill");
+  if (xpEl) xpEl.textContent = `⭐ ${S.xp} XP`;
+  const root = document.getElementById("mainApp");
+  if (S.tab === "units") root.innerHTML = renderUnitsTab();
+  else if (S.tab === "grammar") root.innerHTML = renderGrammarTab();
+  else if (S.tab === "exams") root.innerHTML = renderExamsTab();
+  else if (S.tab === "glossary") root.innerHTML = renderGlossaryTab();
+  else root.innerHTML = renderDashboardTab();
+}
+
+window.onload = render;
+</script>
+</body>
+</html>
